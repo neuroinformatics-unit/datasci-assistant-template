@@ -1,0 +1,46 @@
+name: tests
+
+on:
+  push:
+    branches:
+      - '*'
+    tags:
+      - '*'
+  pull_request:
+
+jobs:
+  linting:
+    runs-on: ubuntu-latest
+    steps:
+      # Runs the hooks in .pre-commit-config.yaml on all files.
+      - uses: neuroinformatics-unit/actions/lint@v2
+
+  test:
+    needs: [linting]
+    name: ${{ matrix.os }} py${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        # Run all supported Python versions on linux
+        python-version: ["3.11", "3.12", "3.13"]
+        os: [ubuntu-latest]
+        # Include one windows and macos run
+        include:
+        - os: macos-latest
+          python-version: "3.13"
+        - os: windows-latest
+          python-version: "3.13"
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          # Pin uv: unpinned, the action installs the newest release, and some
+          # uv releases have broken `uv sync`. Bump after testing locally.
+          version: "0.13.0"
+          python-version: ${{ matrix.python-version }}
+      # --locked fails if uv.lock is out of date with pyproject.toml.
+      - name: Install dependencies
+        run: uv sync --locked --extra dev
+      - name: Run tests
+        run: uv run pytest -v --color=yes

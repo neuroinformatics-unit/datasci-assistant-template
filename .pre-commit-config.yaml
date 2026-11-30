@@ -1,0 +1,48 @@
+# Run locally with prek (https://github.com/j178/prek), a drop-in replacement
+# for pre-commit that reads this same file:
+#   prek install          # run the hooks on every commit
+#   prek run --all-files  # run them on the whole repo
+# CI runs the same hooks with pre-commit (neuroinformatics-unit/actions/lint).
+
+# Configuring https://pre-commit.ci/
+ci:
+    autoupdate_schedule: monthly
+
+repos:
+    - repo: https://github.com/pre-commit/pre-commit-hooks
+      rev: v6.0.0
+      hooks:
+          - id: check-docstring-first
+          - id: check-executables-have-shebangs
+          - id: check-merge-conflict
+          - id: check-toml
+          - id: check-yaml
+          - id: end-of-file-fixer
+          - id: mixed-line-ending
+            args: [--fix=lf]
+          - id: trailing-whitespace
+    - repo: https://github.com/astral-sh/ruff-pre-commit
+      rev: v0.17.3
+      hooks:
+        - id: ruff-check
+          args: [ --config=pyproject.toml ]
+        - id: ruff-format
+          args: [ --config=pyproject.toml ]
+    - repo: https://github.com/pre-commit/mirrors-mypy
+      rev: v1.13.0
+      hooks:
+          - id: mypy
+            additional_dependencies:
+                - types-setuptools
+    - repo: https://github.com/astral-sh/uv-pre-commit
+      # Keeps uv.lock in sync with pyproject.toml.
+      rev: 0.13.0
+      hooks:
+          - id: uv-lock
+    - repo: https://github.com/codespell-project/codespell
+      # Configuration for codespell is in pyproject.toml
+      rev: v2.4.3
+      hooks:
+      - id: codespell
+        additional_dependencies:
+        - tomli

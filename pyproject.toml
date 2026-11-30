@@ -1,0 +1,85 @@
+[project]
+# TODO(domain): rename for your project.
+name = "data-analysis-agent"
+description = "Coding-agent instructions and tooling for exploratory/confirmatory scientific data analysis"
+readme = "README.md"
+requires-python = ">=3.11.0"
+dynamic = ["version"]
+
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "scipy>=1.13",
+  "matplotlib>=3.9",
+  "pydantic>=2.9",
+  "pyyaml>=6.0",
+  "typer>=0.12",
+]
+
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "prek",
+  "ruff",
+]
+# TODO(domain): add an extra with your domain's data-access and analysis
+# packages, and list it under "Prerequisites" in skills/domain-load/SKILL.md, e.g.
+# <domain> = ["<client-library>>=1.0"]
+
+[build-system]
+requires = [
+    "setuptools>=77",
+    "wheel",
+    "setuptools-scm[toml]>=8",
+]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+# No importable package yet: installing gives the dependencies only.
+# TODO(template): when the Python core is ported, replace this with
+# [tool.setuptools.packages.find] include = ["<module_name>*"] and add
+# [project.scripts].
+packages = []
+
+[tool.setuptools_scm]
+# Used until the repo has a commit/tag to derive a version from.
+fallback_version = "0.0.0"
+
+[tool.pytest.ini_options]
+filterwarnings = [
+    "error",
+]
+
+[tool.ruff]
+line-length = 79
+exclude = ["__init__.py", "build", ".eggs"]
+lint.select = [
+  "E",   # pycodestyle errors
+  "F",   # Pyflakes
+  "I",   # isort
+  # You can see what all the rules do here: https://docs.astral.sh/ruff/rules/
+  # Some additional ruff rules that might be useful (uncomment to enable)
+  #"UP",  # pyupgrade
+  #"B",   # flake8 bugbear
+  #"SIM", # flake8 simplify
+  #"C90", # McCabe complexity
+]
+fix = true
+
+[tool.ruff.format]
+docstring-code-format = true # Also format code in docstrings (e.g. examples)
+
+[tool.codespell]
+skip = '.git,uv.lock'
+check-hidden = true
