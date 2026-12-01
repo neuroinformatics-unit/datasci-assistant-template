@@ -27,11 +27,11 @@ entry takes precedence over the template rule. For example:
   animal, as independent, because sessions use different cohorts.
 ```
 
+If the rule seems wrong for everyone, suggest the change to the template instead
+by opening an issue in the template repo.
+
 For coding conventions, use `skills/domain/references/house_style.md`, which
-already takes precedence over `scientific-coding-style`. If the rule seems
-wrong for everyone, suggest the change to the template instead.
+already takes precedence over `scientific-coding-style`.
 
 When the agent gets something wrong about your data, tell it. It will propose
 a durable fix to the domain skill and apply it after you approve.
-
-To see what is still unfilled: `git grep -n "TODO(domain)"`.
