@@ -10,11 +10,13 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILLS_ROOT = REPO_ROOT / "skills"
 SKILL_DIR_NAMES = {p.name for p in SKILLS_ROOT.iterdir() if p.is_dir()}
+
 # Machine-local or per-dataset files, not expected to exist in the repo.
 LOCAL_CONFIG_FILENAMES = {
     "data_locations.local.yaml",
 }
 REFERENCE_PATTERN = re.compile(r"`([^`\n]+)`|\[[^\]]+\]\(([^)]+)\)")
+
 # HTML comments hold TODO(domain) examples, not live references. Fenced code
 # blocks hold commands; their ``` markers would also break inline-code pairing.
 IGNORED_PATTERN = re.compile(
@@ -26,7 +28,7 @@ def _read_without_comments(path: Path) -> str:
     return IGNORED_PATTERN.sub("", path.read_text(encoding="utf-8"))
 
 
-def _instruction_markdown_files() -> list[Path]:
+def _get_instruction_markdown_files() -> list[Path]:
     """AGENTS.md, CLAUDE.md, and all Markdown under skills/ and docs/."""
     files = [REPO_ROOT / "AGENTS.md", REPO_ROOT / "CLAUDE.md"]
     for folder in ("skills", "docs"):
@@ -69,8 +71,9 @@ def _resolve_reference(raw_path: str, source: Path) -> Path | None:
 
 
 def test_instruction_markdown_local_references_exist() -> None:
+    """Check local file references in instruction markdowns all exist."""
     errors = []
-    for source in _instruction_markdown_files():
+    for source in _get_instruction_markdown_files():
         rel_source = source.relative_to(REPO_ROOT)
         for match in REFERENCE_PATTERN.finditer(
             _read_without_comments(source)
@@ -91,7 +94,7 @@ def test_instruction_markdown_local_references_exist() -> None:
 
 
 def test_routing_table_skills_exist() -> None:
-    """Every skill in AGENTS.md "Required Load Packets" has a SKILL.md."""
+    """All skills under "Required Load Packets" in AGENTS.md have a file."""
     agents = _read_without_comments(REPO_ROOT / "AGENTS.md")
     section = re.search(
         r"^## Required Load Packets\n(.*?)(?=^## )",
@@ -157,5 +160,6 @@ def test_skill_frontmatter_name_matches_directory(skill_dir: str) -> None:
 def test_reference_resolution(
     raw_path: str, source: str, expected: str | None
 ) -> None:
+    """_resolve_reference maps each reference form to the expected path."""
     target = _resolve_reference(raw_path, REPO_ROOT / source)
     assert target == ((REPO_ROOT / expected).resolve() if expected else None)
