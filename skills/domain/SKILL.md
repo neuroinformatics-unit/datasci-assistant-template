@@ -6,7 +6,7 @@ description: Use this skill when loading or analysing this repository's data - d
 
 # Domain notes
 
-Knowledge specific to this lab's data. Generic analysis rules live in `skills/analysis/SKILL.md`. The user and agent fill this in during setup (`skills/install/SKILL.md`); every section is optional, so delete what does not apply. Update sections when you learn something durable about the data, with the user's approval; users should not need to edit this file by hand.
+Knowledge specific to this lab's data. Generic analysis rules live in `skills/analysis/SKILL.md`. The user and agent fill this in during setup (`skills/install/SKILL.md`); every section is optional, so delete what does not apply. Update sections when you learn something durable about the data, with the user's approval. Users may answer setup questions in place, but otherwise should not need to edit this file by hand.
 
 ## Datasets
 The datasets available on this machine are the keys under `datasets:` in `data_locations.local.yaml`. This table holds optional notes on them, keyed by the same names; for a dataset with no notes, inspect its files before loading. A row with no path in the YAML is not available on this machine.

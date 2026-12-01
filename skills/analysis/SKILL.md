@@ -8,7 +8,7 @@ description: Use this skill for any empirical data analysis in this repo - clari
 Generic rules for every analysis. Dataset-specific knowledge (dataset notes, packages, domain terms, QC rules) lives in `skills/domain/SKILL.md`; read both.
 
 ## Workflow
-1. **Clarify** the question, its vague terms, the data scope, and the expected output. Ask when a choice would materially change the answer. Record the result in the project's `question.md`.
+1. **Clarify** the question, its vague terms, the data scope, and the expected output. Draft the project's `question.md` with a proposed refinement, the data scope, and a `Q:` comment for each choice that would materially change the answer, and open it for the user (see `AGENTS.md`, Communication style).
 2. **Plan** the steps in `TODO.md`, including when to check in with the user. Show the plan and ask for feedback before executing.
 3. **Load** the smallest sufficient data (see Loading data).
 4. **Propose metrics before coding.** For each, state what it measures, its class (direct, operationalized, or proxy), and its parameters; recommend a default rather than guessing. See `references/metric_semantics.md`.

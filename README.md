@@ -38,7 +38,7 @@ flowchart LR
         R["Review and approve"]
     end
     subgraph Agent
-        C["Set up environment"] --> D["Ask where data are"]
+        C["Set up environment"] --> D["Open data paths file<br/>for you to fill in"]
         D --> E["Inspect data,<br/>draft domain notes"]
         E --> F["Propose packages,<br/>house style"]
         F --> G(["Run checks"])
