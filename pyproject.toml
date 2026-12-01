@@ -1,15 +1,15 @@
 [project]
-# TODO(domain): rename for your project.
 name = "data-analysis-agent"
 description = "Coding-agent instructions and tooling for scientific data analysis"
 readme = "README.md"
 requires-python = ">=3.11.0"
 version = "0.1.0"
 
+# matplotlib and pyyaml are used by the script template; numpy and pandas
+# are starter analysis packages, so most projects need no `uv add`.
 dependencies = [
   "numpy>=2.0",
   "pandas>=2.2",
-  "scipy>=1.13",
   "matplotlib>=3.9",
   "pyyaml>=6.0",
 ]
