@@ -12,7 +12,6 @@ Setup: `uv sync --extra dev`, then `uv run prek install` to run the pre-commit h
 
 ## Not yet in this draft
 
-- `data_locations.example.yaml` and an example `schema.yaml` (referenced by `docs/data_locations.md`).
 - A `doctor` command to check setup.
 
-Renamed identifiers vs the IBL version: `IBL_AGENT_DATA_OFFLINE` → `AGENT_DATA_OFFLINE`, `IBL_AGENT_DATA_LOCATIONS` → `AGENT_DATA_LOCATIONS`, `ibl-agent.local.yaml` → `agent.local.yaml`.
+Renamed identifiers vs the IBL version: `IBL_AGENT_DATA_OFFLINE` → `AGENT_DATA_OFFLINE`, `ibl-agent.local.yaml` → `agent.local.yaml`.

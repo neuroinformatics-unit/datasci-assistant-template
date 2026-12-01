@@ -129,8 +129,7 @@ At the start of a session, check whether `AGENT_DATA_OFFLINE` equals `1`. If so:
 ## Dataset Defaults
 
 When selecting or loading data, or designing or implementing analyses:
-- resolve local dataset roots from `data_locations.local.yaml`, a project-level `data_locations.local.yaml`, or `AGENT_DATA_LOCATIONS`;
-- inspect each configured dataset's `schema.yaml` before choosing a loading path;
+- resolve dataset paths from `data_locations.local.yaml` (format in `data_locations.example.yaml`);
 - prefer the newest semantically sufficient user-local dataset surface;
 - use local-dataset scripts over remote-loading scripts when the needed fields are present;
 - mention dataset path/version in methods or caveats;

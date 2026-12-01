@@ -14,8 +14,6 @@ SKILL_DIR_NAMES = {p.name for p in SKILLS_ROOT.iterdir() if p.is_dir()}
 LOCAL_CONFIG_FILENAMES = {
     "agent.local.yaml",
     "data_locations.local.yaml",
-    "data_locations.yaml",
-    "schema.yaml",
 }
 REFERENCE_PATTERN = re.compile(r"`([^`\n]+)`|\[[^\]]+\]\(([^)]+)\)")
 # HTML comments hold TODO(domain) examples, not live references. Fenced code
@@ -133,7 +131,7 @@ def test_skill_frontmatter_name_matches_directory(skill_dir: str) -> None:
         ("AGENTS.md", "CLAUDE.md", "AGENTS.md"),
         (r"skills\install\SKILL.md", "AGENTS.md", "skills/install/SKILL.md"),
         (
-            "docs/data_locations.md#overrides",
+            "docs/data_locations.md#data-locations",
             "skills/domain-load/SKILL.md",
             "docs/data_locations.md",
         ),

@@ -1,0 +1,7 @@
+# Copy to data_locations.local.yaml (gitignored) and fill in paths for this
+# machine. See docs/data_locations.md.
+datasets:
+  <dataset_name>: /path/to/<dataset_name>
+
+# Optional: where pipeline outputs go. Default: processed/ inside each project.
+# processed: /path/to/scratch/processed
