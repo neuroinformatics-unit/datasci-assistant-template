@@ -49,7 +49,7 @@ Skill maintenance:
 Each analysis lives in `projects/<project_slug>/`, and all its code and outputs go there. Choose a URL-safe slug matching `[a-z0-9]+(?:-[a-z0-9]+)*` (e.g. `response-latency-by-condition`) at creation; it is reused in the branch name. Preserve existing project directories.
 
 - `question.md`: the original question, the current refined version, and definitions of terms.
-- `TODO.md`: steps done and planned, including when to consult the user. Mark done steps `[X]` and list the scripts and outputs they produced. Future steps may change; do not rewrite done ones.
+- `TODO.md`: the plan: steps done and planned, including when to consult the user. Mark done steps `[X]` with the script(s) they added; outputs are listed in each script's docstring. Future steps may change; do not rewrite done ones. Read it first when resuming a project.
 - `pipeline/NNN_name.py`: reads input data or earlier `processed/` outputs and writes everything it produces, QC plots included, to `processed/NNN_name/`. Number steps in run order (`000_`, `001_`, ...).
 - `processed/`: pipeline outputs, gitignored. If `processed` is set in `data_locations.local.yaml`, use `<processed>/<project_slug>/` instead.
 - `figures/figN_name.py`: reads only from `processed/*/` and writes publication figures (PDF and PNG) next to itself, using the shared style `figures.mplstyle` at the repo root.

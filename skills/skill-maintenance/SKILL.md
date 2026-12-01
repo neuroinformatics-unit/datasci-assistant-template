@@ -7,7 +7,7 @@ description: Use this skill when editing or reorganizing repo-local skills and a
 
 ## Use this skill when
 - Editing any file under `skills/`.
-- Moving rules between `AGENTS.md`, `skills/*/SKILL.md`, `skills/*/references/*.md`, or `docs/`.
+- Moving rules between `AGENTS.md`, `skills/*/SKILL.md`, and `skills/*/references/*.md`.
 - Reducing duplication, pruning stale guidance, or adding a durable correction.
 
 ## Core rule
@@ -17,13 +17,13 @@ Keep the skill system compact enough to load quickly and precise enough to answe
 - `AGENTS.md`: repo-wide runtime behavior.
 - `skills/*/SKILL.md`: short trigger, routing, workflow, and quality gates.
 - `skills/*/references/*.md`: technical details, API patterns, rubrics, and conditional deep dives.
-- `docs/`: long reports, design notes, and historical explanations.
+- `docs/`: the user-facing pages (setup, adapting, workflow). Not agent guidance; do not add pages there.
 
 Core skills (`analysis`, `install`, `scientific-coding-style`, `skill-maintenance`) stay domain-neutral and are updated from the template. Domain-specific guidance belongs only in `skills/domain/`, or in an extra skill for a specialised task (e.g. `skills/domain-preprocess/`); give an extra skill its own block in `AGENTS.md` "Required Load Packets", or agents will not load it.
 
 ## Brevity policy
 - Prefer one canonical source for each rule; other files should link to it.
-- Keep `SKILL.md` files procedural, also including explanations why these procedures are necessary. Move tables, long examples, and paper details to references or docs.
+- Keep `SKILL.md` files procedural, also including explanations why these procedures are necessary. Move tables, long examples, and paper details to references.
 - Do not duplicate data-loading policy outside `skills/analysis/SKILL.md` (Loading data).
 - Do not duplicate scientific metric semantics outside `skills/analysis/references/metric_semantics.md`.
 - Keep examples short and executable; remove examples that are only narrative.
@@ -35,7 +35,7 @@ Treat skill context as scarce, but do not enforce hard line limits. Preserve imp
 When a skill edit materially grows a file or the tree:
 - check whether the new content duplicates a canonical owner;
 - prefer a short rule plus a reference link over repeated prose;
-- move historical narrative, tutorials, and long examples to `docs/`;
+- move long examples and technical detail to `references/`, and drop historical narrative (commit messages carry it);
 - check sizes with `wc -l AGENTS.md skills/**/*.md`;
 - mention any meaningful size increase or consolidation opportunity in the summary.
 

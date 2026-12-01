@@ -25,7 +25,7 @@ Metric parameters (windows, thresholds, bin sizes) should be chosen systematical
 - Load the smallest surface that answers the question: restrict columns, replicates, and time ranges.
 - Prefer derived quantities listed in the domain skill over recomputing them, within their documented definition.
 - Prefer local data over remote or per-replicate loaders; use those only when the needed fields are missing locally, and say why.
-- Record the dataset name, version, and data scope used. Never put local paths in shared outputs.
+- Record the dataset name and data scope used. Never put local paths in shared outputs.
 
 ## Metrics and statistics
 - Do not map natural-language terms directly onto convenient stored columns.

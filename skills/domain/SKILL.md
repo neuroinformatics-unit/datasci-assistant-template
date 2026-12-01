@@ -11,7 +11,7 @@ Knowledge specific to this lab's data. Generic analysis rules live in `skills/an
 ## Datasets
 The datasets available on this machine are the keys under `datasets:` in `data_locations.local.yaml`. This table holds optional notes on them, keyed by the same names; for a dataset with no notes, inspect its files before loading. A row with no path in the YAML is not available on this machine.
 <!-- TODO(domain): one row per dataset, from preferred to last resort. Full
-schemas belong in docs/<dataset>.md, not here. -->
+schemas belong in references/<dataset>.md, not here. -->
 
 | Dataset | One row = | Contents | Size | Preferred for |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ schemas belong in docs/<dataset>.md, not here. -->
 
 ## Derived quantities to reuse
 <!-- TODO(domain): precomputed features to reuse instead of recomputing: name,
-definition, parameters, and which dataset/version has them. -->
+definition, parameters, and which dataset has them. -->
 - `<feature>`: `<definition, window/parameters>`, in `<dataset>`.
 
 ## Packages and APIs

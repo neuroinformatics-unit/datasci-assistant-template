@@ -15,7 +15,8 @@
 - An agent-led setup (the `install` skill) asks the user where their data are and writes `data_locations.local.yaml` (users can also edit it by hand).
 - The agent then inspects the data and drafts the domain skill, including notes on each dataset (tables, what one row represents, fields).
 - "Setup done" = the `install` prerequisite checks pass (environment, data paths). `TODO(domain)` markers appear only in the domain skill: the agent removes each as it fills the section (keeping the guidance comment) and lists leftovers at the end of setup, but they don't fail anything. Users don't need to know the convention.
-- Skills split by who edits them: core `analysis` (default workflow, loading rules, metric validation, statistics; updated from the template) and a single user-filled `domain` skill (dataset notes, derived quantities, packages, prerequisites, domain terms, QC rules, optional remote access; caveat cards and loading examples in its `references/`). Fixed name `domain`, no renaming. `domain-access` and the `AGENT_DATA_OFFLINE` mode are dropped.
+- Skills split by who edits them: core skills updated from the template (`analysis`: default workflow, loading rules, metric validation, statistics; plus `install`, `scientific-coding-style`, `skill-maintenance`) and a single user-filled `domain` skill (dataset notes, derived quantities, packages, prerequisites, domain terms, QC rules, optional remote access; caveat cards, loading examples and house style in its `references/`). Fixed name `domain`, no renaming. `domain-access` and the `AGENT_DATA_OFFLINE` mode are dropped.
+- Users don't edit core skills (that would conflict with `copier update`). When a core rule doesn't suit their data, the agent proposes an entry under "Exceptions to template rules" in the domain skill (rule overridden, what instead, why); once approved it takes precedence, as stated in `AGENTS.md`. Rules wrong for everyone go upstream as an issue.
 
 **Default workflow**
 - Clarify → plan → test small → scale up → figures.
@@ -24,7 +25,8 @@
 
 **Project files**
 - Each project has `question.md` and `TODO.md`, plus git.
-- Drop `change-log.md`. Don't add a worklog. Commit messages carry the reason for each change, and ticked `TODO.md` items record outputs and approvals.
+- `TODO.md` is the plan only: the user reviews it before execution, and a new agent session reads it to see what's done and what's next (git log shows only the past). Done steps are ticked with the script(s) they added, not their outputs: those are in each script's docstring and the step's commit.
+- Drop `change-log.md`. Don't add a worklog. Commit messages carry the reason for each change. Approvals are implicit in the commits, which the user approves.
 
 **Code layout**
 - Two kinds of script, both percent-format (`# %%`) `.py` files:
@@ -36,7 +38,7 @@
 **Data locations**
 - `data_locations.local.yaml` (gitignored) maps each dataset name to a path, plus an optional `processed` path. It is the only list of available datasets; names are up to the user. Scripts read it directly with `yaml`; no resolver helper.
 - The domain skill's dataset inventory holds optional notes keyed by the same names; for datasets without notes, the agent inspects the files. Notes stay out of the YAML because they should be versioned and shared across machines.
-- Single-file goal: the YAML is the only file users edit by hand (and the agent can write it). The agent drafts and updates the inventory notes, with approval.
+- Single-file goal: the YAML is the only config file users edit by hand (and the agent can write it). Users also drop their own analyses into `examples/`; everything else (domain skill, house style, `figures.mplstyle`) the agent edits with approval. The agent drafts and updates the inventory notes, with approval.
 - Dropped from IBL: config lookup chain (`AGENT_DATA_LOCATIONS`, per-project overrides), version folders with `preferred_version`, and required `schema.yaml` per dataset. To pin a version, point the path at its folder.
 
 **Version control**
@@ -46,32 +48,38 @@
 - Changes to the agent's own skills go on a separate branch from the analysis.
 - Rules live in a short section of `AGENTS.md`. At most, a Stop hook that only reminds the user to commit.
 
+**Template-only files**
+- `copier.yml`, `DESIGN.md`, `NOTES.md` (gitignored maintainer handoff notes) and `tests/test_template.py` are excluded from generated repos (`_exclude` in `copier.yml`).
+
 **Examples**
 - The user's own example analyses go in `examples/`, read only when needed.
 - During setup, the agent distils them into a short `skills/domain/references/house_style.md`, to avoid loading large examples into the context every time.
 
 **Docs**
-- Three Markdown pages: setup, adapting to your data, and day-to-day workflow. No docs site for now.
+- Three Markdown pages (plus an index): setup, adapting to your data, and day-to-day workflow. No docs site for now.
+- `docs/` is for users only; agent guidance and long technical detail go in `skills/*/references/`.
 
 **Checks**
 - Move checks if possible and fast to a local pre-commit hook.
 - CI already runs pre-commit.
-- Added link check, `gitleaks` and `check-added-large-files`.
+- Added `gitleaks`, `check-added-large-files`, and a local `instruction-links` hook that runs `tests/test_skill_references.py` (every local path cited in `AGENTS.md`, `skills/` and `docs/` exists).
 - Type checking with `ty` (replaces mypy). Pre-commit and CI check helper code and tests only (`[tool.ty.src]`), so scientists are never blocked at commit time. Agent-agnostic `scripts/check_python.py <file>` runs `ruff` and `ty`; `AGENTS.md` tells every agent to run it after editing Python, and a Claude Code `PostToolUse` hook (`.claude/hooks/`) runs it automatically. Other agents' hooks can be added as thin adapters when needed.
 - Style rule: annotate function signatures; array shapes go in docstrings.
 
 
 **Tests**
-- pytest covers only code the template ships (`scripts/`, `.claude/hooks/`, later helpers).
+- pytest covers only what the template ships (`scripts/`, `.claude/hooks/`, `figures.mplstyle`, skill references, later helpers).
     - It doesn't cover analysis scripts users write.
     - Agent behaviour is covered by Evals.
 
-Some tests to include:
-- Check template generation (once on copier):
-    - Unit tests for the template's own tooling: `scripts/check_python.py` and its Claude Code hook.
-    - `copier copy` with default answers into a temp dir,
-    - then check the generated repo passes `pytest` and `prek run --all-files` (done, for both answers; the prek check needs network access).
-- Check the skill structure (already exists):
+Current tests:
+- Unit tests for the template's own tooling: `scripts/check_python.py` and its Claude Code hook.
+- `figures.mplstyle` loads in matplotlib.
+- Template generation (`tests/test_template.py`, template-only):
+    - `copier copy` into a temp dir, once per value of `claude_code`,
+    - template-only files are excluded,
+    - the generated repo passes `pytest` and `prek run --all-files` (the prek check needs network access).
+- Skill structure:
     - each skill's frontmatter `name` matches its folder, and
     - every skill named in `AGENTS.md`'s "Required Load Packets" exists.
 
