@@ -54,6 +54,13 @@ as an independent unit in this data. -->
 authenticate (env var; never print secrets), and which calls reach the network.
 Do not connect unless the user asks for live data. -->
 
+## Exceptions to template rules
+<!-- Only when a rule in another skill (`analysis`, `exploration-confirmation`,
+`install`, `skill-maintenance`) or AGENTS.md does not suit this data. Each
+entry: the file and rule it overrides, what to do instead, and why. Coding
+conventions go in `references/house_style.md` instead. -->
+- `<skills/analysis/SKILL.md: rule>`: `<what to do instead>`, because `<reason>`.
+
 ## References
 - `references/loading_examples.md`: code to read the data.
 - `references/house_style.md`: lab coding conventions, distilled from `examples/`.

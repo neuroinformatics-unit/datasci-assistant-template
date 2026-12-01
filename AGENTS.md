@@ -11,6 +11,7 @@ fill it in).
 
 For empirical scientific analysis projects, follow `skills/analysis/SKILL.md`. Only when the user wants to statistically confirm hypotheses and the data have enough independent replicates, also follow `skills/exploration-confirmation/SKILL.md` (data split, locked tests).
 Project files, version control, prerequisite checks, and analysis approval points apply to these projects. Conceptual scientific answers still require applicable metric semantics and caveats, but no project scaffold or prerequisite checks. Repository maintenance follows `skills/skill-maintenance/SKILL.md` when changing guidance.
+Entries under "Exceptions to template rules" in `skills/domain/SKILL.md` take precedence over the rules they name in other skills and in this file. When a template rule does not suit the user's data, propose such an entry instead of editing the template skill.
 
 The user's question may not be answerable from the data, or something more interesting may come up; suggest refined or alternative questions.
 

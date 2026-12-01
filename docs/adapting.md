@@ -17,8 +17,19 @@ Everything else in `skills/` (`analysis`, `install`, `exploration-confirmation`,
 template and is updated with `copier update`. Avoid editing these: your changes
 would conflict with updates.
 
-If a rule there does not suit your data, add an
-exception to the domain skill instead, or suggest the change to the template.
+If a rule there does not suit your data, tell the agent. It will propose an
+entry under "Exceptions to template rules" in `skills/domain/SKILL.md`, naming
+the rule it overrides, what to do instead, and why; once you approve it, the
+entry takes precedence over the template rule. For example:
+
+```markdown
+- `skills/analysis/SKILL.md`, independent unit: treat each session, not each
+  animal, as independent, because sessions use different cohorts.
+```
+
+For coding conventions, use `skills/domain/references/house_style.md`, which
+already takes precedence over `scientific-coding-style`. If the rule seems
+wrong for everyone, suggest the change to the template instead.
 
 When the agent gets something wrong about your data, tell it. It will propose
 a durable fix to the domain skill and apply it after you approve.
