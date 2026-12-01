@@ -28,8 +28,8 @@ definition, parameters, and which dataset/version has them. -->
 
 ## Prerequisites
 <!-- TODO(domain): what `skills/install/SKILL.md` must check before loading this
-data. Write "none" rather than deleting a bullet. -->
-- Extra Python packages / `uv` extras: `<e.g. uv sync --extra <domain>>`.
+data. Write "none" rather than deleting a bullet. Python packages are not
+listed here: they are in pyproject.toml (see "Packages and APIs"). -->
 - Credentials or accounts: `<env var or credential file; never print secrets>`.
 - Dataset download: `<script or URL, destination folder, whether user authorization is needed>`.
 - Citation / acknowledgement wording: `<text to include when sharing results>`.

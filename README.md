@@ -8,7 +8,7 @@ Draft of a domain-neutral data-analysis agent, extracted from the IBL AI Agent r
 
 To adapt: `grep -rn "TODO(domain)\|<DOMAIN>" .` and fill in every hit. `TODO(template)` marks gaps in the template itself.
 
-Setup: `uv sync --extra dev`, then `uv run prek install` to run the pre-commit hooks (ruff, ty, codespell, file hygiene, `uv.lock` sync) on every commit. Run them on demand with `uv run prek run --all-files`, and the tests (including the instruction link check) with `uv run pytest`. CI runs both.
+Setup: `uv sync`, then `uv run prek install` to run the pre-commit hooks (ruff, ty, codespell, file hygiene, `uv.lock` sync) on every commit. Run them on demand with `uv run prek run --all-files`, and the tests (including the instruction link check) with `uv run pytest`. CI runs both.
 
 ## Not yet in this draft
 

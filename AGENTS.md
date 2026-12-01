@@ -78,6 +78,7 @@ Scripts are percent-format (`# %%`) `.py` files. Each starts with a docstring li
 - Within an authorized stage, complete the requested outputs, run relevant checks, and fix failures caused by your changes; pause at the next applicable scientific approval gate. Once checks pass, repeat or broaden them only for new changes, failures, or unresolved concerns.
 - Do not connect to remote data services for default free-form questions unless the user asks for execution or live data.
 - Use the packages and APIs listed in `skills/domain/SKILL.md` before writing custom loaders.
+- Add a Python package only with the user's approval, using `uv add <package>` (never `pip install`: `uv sync` removes packages not in `uv.lock`). Commit `pyproject.toml` and `uv.lock` together. If the package is a domain tool future analyses should reuse, note it in the domain skill's "Packages and APIs".
 - Keep scripts minimal: direct imports, constants, linear load -> compute -> summarize -> plot flow.
 - If generation partially fails, keep the partial output and report what succeeded/failed.
 - Default to single-agent adversarial review before code and after code/results when feasible.

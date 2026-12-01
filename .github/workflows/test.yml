@@ -41,6 +41,6 @@ jobs:
           python-version: ${{ matrix.python-version }}
       # --locked fails if uv.lock is out of date with pyproject.toml.
       - name: Install dependencies
-        run: uv sync --locked --extra dev
+        run: uv sync --locked
       - name: Run tests
         run: uv run pytest -v --color=yes

@@ -14,16 +14,17 @@ dependencies = [
   "pyyaml>=6.0",
 ]
 
-[project.optional-dependencies]
+# Analysis packages go in `dependencies` above, added with `uv add <package>`
+# (see AGENTS.md, Runtime Rules).
+
+[dependency-groups]
+# Installed by default with `uv sync`.
 dev = [
   "pytest",
   "prek",
   "ruff",
   "ty",
 ]
-# TODO(domain): add an extra with your domain's data-access and analysis
-# packages, and list it under "Prerequisites" in skills/domain/SKILL.md, e.g.
-# <domain> = ["<client-library>>=1.0"]
 
 [tool.uv]
 # A template project repo, not a package: install dependencies only.

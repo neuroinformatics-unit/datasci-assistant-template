@@ -11,6 +11,6 @@ description: Use this skill to set up this repository or check prerequisites for
   - Version control: `git`.
 - If a required item is missing, stop the dependent activity and complete setup interactively. Do not require an execution environment for conceptual answers and read-only repository inspection.
 - Interactively lead the user through installation of missing items, using `uv` unless explicitly instructed otherwise. Explain the missing item(s) and offer to install or configure them. Use tool calls to run the needed commands after approval when network, package installation, or external authentication is required.
-- Prefer `uv` for project setup. If `uv` is missing but Python is available, offer to install `uv`, then run `UV_CACHE_DIR=.uv-cache uv sync --extra dev`, adding any extras the domain skill lists. Use `uv run ...` for project commands once the environment exists.
+- Prefer `uv` for project setup. If `uv` is missing but Python is available, offer to install `uv`, then run `UV_CACHE_DIR=.uv-cache uv sync` (installs all dependencies, including dev tools). Use `uv run ...` for project commands once the environment exists.
 - For some packages such as `git`, automatic installation may be difficult. In such cases, guide the user to appropriate websites to manually download and install what is needed.
 - For dataset discovery, download authorization, and download destinations, follow `skills/domain/SKILL.md`. An existing dataset elsewhere can be configured in `data_locations.local.yaml`.
