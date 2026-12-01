@@ -1,14 +1,16 @@
 # Data Analysis Agent Runtime Instructions
 
 <!--
-Template file. Dataset-specific knowledge goes in `skills/domain/SKILL.md`;
-the install skill guides filling it in. Search for `TODO(domain)` for the rest.
+This file comes from the template and is updated by `copier update`;
+local edits may conflict with those updates. Put knowledge about your
+data in `skills/domain/SKILL.md` instead (the install skill helps you
+fill it in).
 -->
 
 ## Scientific Workflow
 
 For empirical scientific analysis projects, follow `skills/analysis/SKILL.md`. Only when the user wants to statistically confirm hypotheses and the data have enough independent replicates, also follow `skills/exploration-confirmation/SKILL.md` (data split, locked tests).
-Project files, version control, execution preflight, and analysis approval points apply to these projects. Conceptual scientific answers still require applicable metric semantics and caveats, but no project scaffold or execution preflight. Repository maintenance follows `skills/skill-maintenance/SKILL.md` when changing guidance.
+Project files, version control, prerequisite checks, and analysis approval points apply to these projects. Conceptual scientific answers still require applicable metric semantics and caveats, but no project scaffold or prerequisite checks. Repository maintenance follows `skills/skill-maintenance/SKILL.md` when changing guidance.
 
 The user's question may not be answerable from the data, or something more interesting may come up; suggest refined or alternative questions.
 
@@ -39,11 +41,6 @@ Data loading:
 - `skills/analysis/SKILL.md` (Loading data)
 - `skills/domain/SKILL.md`
 
-<!-- TODO(domain): add packets for specialised tasks, one block per task type, e.g.
-Raw signal preprocessing:
-- `skills/<domain>-preprocess/SKILL.md`
--->
-
 Skill maintenance:
 - `skills/skill-maintenance/SKILL.md`
 
@@ -67,7 +64,7 @@ Scripts are percent-format (`# %%`) `.py` files. Each starts with a docstring li
 - Never push, rebase, or rewrite history without asking.
 - Changes to skills or `AGENTS.md` go on a separate branch, not the analysis branch.
 
-## Installation and preflight
+## Installation and prerequisite checks
 
 - If the user types `install`, read `skills/install/SKILL.md`, and interactively guide the user through the installation process.
 - Before execution, check the prerequisites for the activity using `skills/install/SKILL.md`. If a required item is missing, complete that setup before the dependent activity.
