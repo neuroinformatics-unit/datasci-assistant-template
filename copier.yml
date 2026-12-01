@@ -1,0 +1,23 @@
+# Copier template config (https://copier.readthedocs.io). Users create a repo
+# with `copier copy` and pull template updates with `copier update`; see
+# skills/install/SKILL.md.
+_min_copier_version: "9.4"
+_answers_file: .copier-answers.yml
+
+claude_code:
+  type: bool
+  default: true
+  help: Include Claude Code hooks (.claude/), which check Python the agent writes?
+
+# Template-only files, not copied into generated repos.
+_exclude:
+  - copier.yml
+  - .git
+  - "~*"
+  - "*.py[co]"
+  - __pycache__
+  - .DS_Store
+  - DESIGN.md
+  - NOTES.md
+  - tests/test_template.py
+  - "{% if not claude_code %}.claude{% endif %}"
