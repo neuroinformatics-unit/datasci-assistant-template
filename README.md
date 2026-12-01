@@ -1,15 +1,83 @@
-# Data Analysis Agent Template (draft)
+# Data Analysis Agent Template
 
-Draft of a domain-neutral data-analysis agent, extracted from the IBL AI Agent repo. See `NOTES.md` for status and next steps.
+A repository template for analysing your lab's data with a coding agent such as
+Claude Code. The agent follows a scientific workflow (clarify the question,
+plan, validate on a small scale, scale up, make figures). It saves each
+analysis as reproducible scripts and keeps them under version control with git,
+checking with you at each step. You adapt the template to your data once,
+during setup. Adapted from the
+[IBL AI agent](https://github.com/int-brain-lab/ibl-ai-agent).
 
-- `AGENTS.md`: generic runtime instructions (workflow, project layout, version control, gates).
-- Core skills (domain-neutral): `skills/analysis/`, `skills/exploration-confirmation/`, `skills/install/`, `skills/scientific-coding-style/`, `skills/skill-maintenance/`.
-- `skills/domain/`: dataset-specific notes, filled in during setup.
+## Quickstart
 
-To adapt: `grep -rn "TODO(domain)\|<DOMAIN>" .` and fill in every hit. `TODO(template)` marks gaps in the template itself.
+Create a repo for your data analysis project, then start your agent in it and
+ask it to run the setup. With Claude Code:
 
-Setup: `uv sync`, then `uv run prek install` to run the pre-commit hooks (ruff, ty, codespell, file hygiene, `uv.lock` sync) on every commit. Run them on demand with `uv run prek run --all-files`, and the tests (including the instruction link check) with `uv run pytest`. CI runs both.
+```bash
+uvx copier copy <template-url> my-lab-analysis \
+  && cd my-lab-analysis && claude "install"
+```
 
-## Not yet in this draft
+`install` is a plain message, not a slash command: `AGENTS.md` tells the agent
+to run the setup when it sees it. Any agent that reads `AGENTS.md` works the same
+way, just start the agent in the folder and type `install`.
 
-- A `doctor` command to check setup.
+See [docs/setup.md](docs/setup.md) for further details.
+
+## Repository structure
+
+**For humans to read**
+
+| Path | What |
+|---|---|
+| `README.md` | This overview. |
+| `docs/` | [Setup](docs/setup.md), [Adapting to your data](docs/adapting.md), and [Day-to-day workflow](docs/workflow.md). |
+
+**For humans to fill in**
+
+| Path | What |
+|---|---|
+| `examples/` | Your own example analyses. The agent turns them into a short house style. |
+| `data_locations.local.yaml` (optional) | Where your data is on this machine. The agent will try to write this file during setup, but you can also edit it by hand. It is gitignored, and there is an example format in `data_locations.example.yaml`. |
+
+
+**For the agent to write, humans review**
+
+| Path | What |
+|---|---|
+| `projects/<name>/` | One folder per analysis, created by the agent. It logs question, plan, pipeline and figure scripts. |
+| `skills/domain/` | Knowledge about your data (datasets, terms, QC rules, house style). Drafted by the agent during setup; you review it. |
+| `figures.mplstyle` | Shared style for publication figures. The agent can change it if requested. |
+
+**For the agent only**
+
+| Path | What |
+|---|---|
+| `AGENTS.md` | Main instructions: workflow, project layout, version control, rules. |
+| `skills/` | Core skills: generic rules, updated from the template. Avoid editing them. |
+| `CLAUDE.md` | Specific to Claude Code, it redirects Claude to `AGENTS.md`. |
+| `.claude/` | Specific to Claude Code: a hook that checks every Python file the agent writes. Other agents are told in `AGENTS.md` to run the same check (`scripts/check_python.py`) themselves; for an agent that supports hooks, a similar adapter can call it automatically. |
+
+**Tooling**
+
+| Path | What |
+|---|---|
+| `pyproject.toml`, `uv.lock` | Project metadata and Python dependencies (`uv sync`). |
+| `scripts/check_python.py` | Lints and type-checks a file (`ruff`, `ty`); used by agents. |
+| `.pre-commit-config.yaml`, `.github/` | Checks run on every commit and in CI. |
+| `tests/` | Tests for the tooling and for paths in the agent instructions. |
+| `copier.yml`, `{{ _copier_conf.answers_file }}.jinja` | Template config. Not copied into your repo; your repo gets `.copier-answers.yml` instead. |
+| `DESIGN.md` | Design decisions for template maintainers. Not copied into your repo. |
+
+## Development
+
+```bash
+uv sync                          # environment, including dev tools
+
+uv run prek install              # install prek for pre-commit hooks
+uv run prek run --all-files      # run the checks now on all files
+uv run pytest                    # run tests
+```
+
+## Next steps
+* evals of the agent's behaviour (see `DESIGN.md`).

@@ -7,7 +7,7 @@ _answers_file: .copier-answers.yml
 claude_code:
   type: bool
   default: true
-  help: Include Claude Code hooks (.claude/), which check Python the agent writes?
+  help: Include Claude Code hooks (.claude/) that check the Python code the agent writes?
 
 # Template-only files, not copied into generated repos.
 _exclude:

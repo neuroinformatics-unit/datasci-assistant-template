@@ -5,35 +5,44 @@ Claude Code.
 
 ## Create your repo
 
+With Claude Code:
+
 ```bash
-uvx copier copy <template-url> my-lab-analysis
+uvx copier copy <template-url> my-lab-analysis \
+  && cd my-lab-analysis && claude "install"
 ```
+With another agent, replace `claude` with your agent's starting
+command; if it does not take a first message on the command line, start the agent
+and type `install`.
 
-Copier asks whether to include the Claude Code hooks (they make the agent
-check every Python file it writes). Then open `my-lab-analysis` in your agent
-and type `install`. The agent will:
+Answer the copier questions. The agent then will:
 
-1. set up the Python environment and git;
+1. set up the Python environment and git repository;
 2. ask where your data are and write `data_locations.local.yaml`;
 3. look at a small slice of each dataset and draft notes about it, asking you
-   about terms and QC rules;
-4. if you put example analyses in `examples/`, distil your lab's style from
+   about terms and quality-control (QC) rules;
+4. if you put example analyses in `examples/`, it will distill your coding style from
    them.
 
-It shows you each draft before saving it. Setup is done when its checks pass;
-any `TODO(domain)` markers left are optional.
+It asks before writing any file, and shows you its notes on your data and
+style for approval.
+
+Setup is finished once the checks listed under
+[Prerequisite checks](../skills/install/SKILL.md#prerequisite-checks) pass.
+At the end, the agent lists any notes it could not fill in; you can add
+them later, and they do not block analysis.
 
 ## Data locations
 
-Data do not live in this repository. `data_locations.local.yaml` at the repo
-root says where they are on this machine. It is gitignored, so each person
-keeps their own. The agent writes it during setup, or you can copy and edit it
-yourself:
+Datasets do not live in this repository. `data_locations.local.yaml` at the repo
+root says where they are on this machine. The YAML file is gitignored, so
+that each machine can run the same code but use potentially different paths. The agent writes the YAML file during setup, but you can also edit it yourself from a copy of the provided example:
 
 ```bash
 cp data_locations.example.yaml data_locations.local.yaml
 ```
 
+The format of the YAML file is as follows:
 ```yaml
 datasets:
   <dataset_name>: /path/to/<dataset_name>
@@ -42,18 +51,15 @@ datasets:
 # processed: /path/to/scratch/processed
 ```
 
-- Dataset names are up to you. This is the only file you need to edit by hand.
+- Dataset names are up to you.
 - The agent writes notes about each dataset in `skills/domain/SKILL.md`, which
-  is committed, so they are shared across machines. Notes that only apply to
-  this machine can go in a YAML comment.
-- To pin a dataset version, point the path at that version's folder.
-- Set `processed` if pipeline outputs are too large for the repo folder (e.g.
-  a scratch disk).
+  is committed, so they are shared across machines.
+- Notes that only apply to this machine can go in a YAML comment.
+- You can optionally set a `processed` folder to be outside the repo. This may be convenient for example if pipeline outputs are too large for the repo folder.
 
 ## Updating from the template
 
-To get improvements to the core skills and checks, run from the repo root with
-everything committed:
+To get any updates to the skills and programmatic checks, make sure everything is committed and then run from the repo root:
 
 ```bash
 uvx copier update

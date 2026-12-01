@@ -8,4 +8,4 @@ During setup the agent distils them into
 opens the examples themselves only when the house style does not cover something.
 
 Clear notebook outputs before committing; files over 500 kB are rejected by the
-pre-commit checks.
+pre-commit checks. Ideally add them as percent-format (`# %%`) `.py` files.
