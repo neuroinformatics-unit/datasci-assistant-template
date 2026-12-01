@@ -56,7 +56,7 @@ Each analysis lives in `projects/<project_slug>/`, and all its code and outputs 
 - `processed/`: pipeline outputs, gitignored. If `processed` is set in `data_locations.local.yaml`, use `<processed>/<project_slug>/` instead.
 - `figures/figN_name.py`: reads only from `processed/*/` and writes publication figures (PDF and PNG) next to itself, using the shared style `figures.mplstyle` at the repo root.
 
-Scripts are percent-format (`# %%`) `.py` files. Each starts with a docstring listing `Inputs:` and `Outputs:`. A script writes only to its own output folder, so reruns never overwrite another step. If a computation may be reused, make it a pipeline step rather than recomputing it.
+Scripts are percent-format (`# %%`) `.py` files. Each starts with a docstring listing `Inputs:` and `Outputs:`; start from `skills/analysis/references/script_template.md`. A script writes only to its own output folder, so reruns never overwrite another step. If a computation may be reused, make it a pipeline step rather than recomputing it.
 
 ## Version control
 

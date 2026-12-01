@@ -1,18 +1,6 @@
 # Loading examples
 
-## Resolving dataset paths
-
-Scripts read `data_locations.local.yaml` at the repo root directly:
-
-```python
-from pathlib import Path
-
-import yaml
-
-REPO_ROOT = Path(__file__).resolve().parents[3]  # projects/<slug>/pipeline/
-config = yaml.safe_load((REPO_ROOT / "data_locations.local.yaml").read_text())
-data_dir = Path(config["datasets"]["<dataset_name>"])
-```
+Dataset paths come from `data_locations.local.yaml`; see the script template in `skills/analysis/references/script_template.md`.
 
 ## Per-dataset examples
 

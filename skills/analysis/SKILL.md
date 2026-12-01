@@ -19,7 +19,7 @@ Generic rules for every analysis. Dataset-specific knowledge (dataset notes, pac
 Metric parameters (windows, thresholds, bin sizes) should be chosen systematically, e.g. by comparing a grid of plausible values, and the choice explained to the user.
 
 ## Loading data
-- Available datasets and their paths are the keys under `datasets:` in `data_locations.local.yaml`; code in `skills/domain/references/loading_examples.md`. Never hard-code data paths.
+- Available datasets and their paths are the keys under `datasets:` in `data_locations.local.yaml`; path-resolution code in `references/script_template.md`, dataset-specific code in `skills/domain/references/loading_examples.md`. Never hard-code data paths.
 - If a needed dataset has no path, ask the user for it and add it; do not overwrite paths the user set.
 - Check the dataset's notes in `skills/domain/SKILL.md`, or inspect its files if there are none; confirm the needed fields exist and what one row represents.
 - Load the smallest surface that answers the question: restrict columns, replicates, and time ranges.
@@ -45,3 +45,4 @@ Metric parameters (windows, thresholds, bin sizes) should be chosen systematical
 - `references/metric_validation.md`: how to propose, validate, and scale up metrics, with approval points.
 - `references/metric_semantics.md`: turning vague terms into direct, operationalized, or proxy metrics.
 - `references/reproducibility_qc.md`: QC and statistical hygiene.
+- `references/script_template.md`: pipeline and figure script templates.
