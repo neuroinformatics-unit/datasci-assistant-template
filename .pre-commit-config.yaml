@@ -51,3 +51,12 @@ repos:
       - id: codespell
         additional_dependencies:
         - tomli
+    - repo: local
+      hooks:
+          - id: instruction-links
+            name: check paths in agent instructions
+            entry: pytest -q -p no:cacheprovider tests/test_skill_references.py
+            language: python
+            additional_dependencies: [pytest]
+            pass_filenames: false
+            files: \.md$
