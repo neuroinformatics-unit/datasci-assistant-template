@@ -20,7 +20,7 @@
 **Default workflow**
 - Clarify → plan → test small → scale up → figures.
 - Keep the generic science habits: validate metrics with diagnostic plots, state the statistical unit, avoid pseudoreplication, explain parameter choices, and check with the user before large runs.
-- Drop the data split and the exploratory/confirmatory phases from the default. They could come back later as an optional mode.
+- Drop the data split and the exploratory/confirmatory phases from the default. They could come back later as an optional mode (see README "Next steps").
 
 **Project files**
 - Each project has `question.md` and `TODO.md`, plus git.

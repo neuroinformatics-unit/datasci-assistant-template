@@ -81,3 +81,4 @@ uv run pytest                    # run tests
 
 ## Next steps
 * evals of the agent's behaviour (see `DESIGN.md`).
+* an optional exploration/confirmation mode for confirmatory hypothesis testing: split the data along independent replicates, explore and lock statistical tests on one subset, then run them once on the other. A draft skill was removed in the commit that added this note; recover it from git history.

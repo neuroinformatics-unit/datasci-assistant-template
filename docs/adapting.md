@@ -12,8 +12,8 @@ During the Setup stage, the agent fills in most of the project-specific data for
 | Figure style | `figures.mplstyle` | You, based on the provided example |
 | Python packages | `pyproject.toml`, via `uv add` | The agent, with your approval |
 
-Everything else in `skills/` (`analysis`, `install`, `exploration-confirmation`,
-`scientific-coding-style`, `skill-maintenance`) and `AGENTS.md` comes from the
+Everything else in `skills/` (`analysis`, `install`, `scientific-coding-style`,
+`skill-maintenance`) and `AGENTS.md` comes from the
 template and is updated with `copier update`. Avoid editing these: your changes
 would conflict with updates.
 

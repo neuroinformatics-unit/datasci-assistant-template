@@ -19,7 +19,7 @@ Keep the skill system compact enough to load quickly and precise enough to answe
 - `skills/*/references/*.md`: technical details, API patterns, rubrics, and conditional deep dives.
 - `docs/`: long reports, design notes, and historical explanations.
 
-Core skills (`analysis`, `exploration-confirmation`, `install`, `scientific-coding-style`, `skill-maintenance`) stay domain-neutral and are updated from the template. Domain-specific guidance belongs only in `skills/domain/`, or in an extra skill for a specialised task (e.g. `skills/domain-preprocess/`); give an extra skill its own block in `AGENTS.md` "Required Load Packets", or agents will not load it.
+Core skills (`analysis`, `install`, `scientific-coding-style`, `skill-maintenance`) stay domain-neutral and are updated from the template. Domain-specific guidance belongs only in `skills/domain/`, or in an extra skill for a specialised task (e.g. `skills/domain-preprocess/`); give an extra skill its own block in `AGENTS.md` "Required Load Packets", or agents will not load it.
 
 ## Brevity policy
 - Prefer one canonical source for each rule; other files should link to it.

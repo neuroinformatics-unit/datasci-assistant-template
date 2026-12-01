@@ -9,7 +9,7 @@ fill it in).
 
 ## Scientific Workflow
 
-For empirical scientific analysis projects, follow `skills/analysis/SKILL.md`. Only when the user wants to statistically confirm hypotheses and the data have enough independent replicates, also follow `skills/exploration-confirmation/SKILL.md` (data split, locked tests).
+For empirical scientific analysis projects, follow `skills/analysis/SKILL.md`.
 Project files, version control, prerequisite checks, and analysis approval points apply to these projects. Conceptual scientific answers still require applicable metric semantics and caveats, but no project scaffold or prerequisite checks. Repository maintenance follows `skills/skill-maintenance/SKILL.md` when changing guidance.
 Entries under "Exceptions to template rules" in `skills/domain/SKILL.md` take precedence over the rules they name in other skills and in this file. When a template rule does not suit the user's data, propose such an entry instead of editing the template skill.
 
@@ -28,7 +28,6 @@ Only mention reading a skill or reference file when it materially changes what t
 Empirical analysis project:
 - `skills/analysis/SKILL.md`
 - `skills/domain/SKILL.md`
-- `skills/exploration-confirmation/SKILL.md` only for confirmatory hypothesis testing
 
 Scientific code generation or review:
 - `skills/scientific-coding-style/SKILL.md`
