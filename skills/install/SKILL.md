@@ -1,16 +1,31 @@
 ---
 name: install
-description: Use this skill to set up this repository or check prerequisites for analysis or data loading.
+description: Use this skill to set up this repository for a lab's data (first-time setup), update it from the template, or check prerequisites for analysis or data loading.
 ---
 
-# Preflight and Installation
+# Setup, updates, and preflight
 
+## Preflight
 - Before the first execution of an activity, check its prerequisites. Recheck if the environment changes or a check fails.
   - Analysis: usable Python, `uv`, the project environment, and required imports.
-  - Data loading: configured local data (`data_locations.local.yaml` exists and every path in it exists; format in `data_locations.example.yaml`), plus the domain-specific prerequisites listed in the "Prerequisites" section of `skills/domain/SKILL.md` (extra packages, credentials, remote access).
-  - Version control: `git`.
+  - Data loading: configured local data (`data_locations.local.yaml` exists and every path in it exists; format in `data_locations.example.yaml`), plus the domain-specific prerequisites listed in the "Prerequisites" section of `skills/domain/SKILL.md` (credentials, downloads, remote access).
+  - Version control: `git`, and the repo is a git repository.
 - If a required item is missing, stop the dependent activity and complete setup interactively. Do not require an execution environment for conceptual answers and read-only repository inspection.
 - Interactively lead the user through installation of missing items, using `uv` unless explicitly instructed otherwise. Explain the missing item(s) and offer to install or configure them. Use tool calls to run the needed commands after approval when network, package installation, or external authentication is required.
 - Prefer `uv` for project setup. If `uv` is missing but Python is available, offer to install `uv`, then run `UV_CACHE_DIR=.uv-cache uv sync` (installs all dependencies, including dev tools). Use `uv run ...` for project commands once the environment exists.
 - For some packages such as `git`, automatic installation may be difficult. In such cases, guide the user to appropriate websites to manually download and install what is needed.
 - For dataset discovery, download authorization, and download destinations, follow `skills/domain/SKILL.md`. An existing dataset elsewhere can be configured in `data_locations.local.yaml`.
+
+## First-time setup
+Run when the user types `install` or asks to set up the repo. Go step by step, explain each, and ask before writing files.
+1. **Environment.** Run the Analysis and Version control preflight. If the repo is not a git repository yet, offer `git init` and an initial commit. Run `uv run prek install` so checks run on every commit.
+2. **Data locations.** Ask which datasets the user wants to analyse and where each is on this machine. Write them to `data_locations.local.yaml` (format in `data_locations.example.yaml`), then check every path exists. Ask whether pipeline outputs should go elsewhere (the optional `processed` key). Never overwrite paths the user already set.
+3. **Domain skill.** For each dataset, inspect a small slice: file formats, tables, fields, what one row represents, and size. Draft its row in the Datasets table of `skills/domain/SKILL.md` and a minimal example in `skills/domain/references/loading_examples.md`. Ask the user about derived quantities, domain terms, QC rules, and the independent unit, and fill in those sections. Show the drafts for approval.
+4. **Packages.** Ask which Python packages the lab uses for this data. Add approved ones with `uv add` and note them in "Packages and APIs".
+5. **House style.** If `examples/` holds analyses, distil their conventions into `skills/domain/references/house_style.md` (short bullets, each citing its example) and show it for approval.
+6. **Finish.** Run the full preflight; setup is done when it passes. List any remaining `TODO(domain)` markers (`git grep -n "TODO(domain)"`) as optional follow-ups; they do not block analysis. Propose a commit of the setup changes (`data_locations.local.yaml` is gitignored and stays local).
+
+## Template updates
+The repo is generated from a copier template; `.copier-answers.yml` records the template source and version.
+- New repo (run by the user, outside any repo): `uvx copier copy <template-url> <new-folder>`. <!-- TODO(template): replace <template-url> with the template's git URL. -->
+- Update to the latest template, from the repo root with a clean working tree: `uvx copier update`. Core skills (see `skills/skill-maintenance/SKILL.md`) should update without conflicts, because users do not edit them. Resolve any conflicts with the user, then propose a commit.
