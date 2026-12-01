@@ -54,7 +54,7 @@ Each analysis lives in `projects/<project_slug>/`, and all its code and outputs 
 - `TODO.md`: steps done and planned, including when to consult the user. Mark done steps `[X]` and list the scripts and outputs they produced. Future steps may change; do not rewrite done ones.
 - `pipeline/NNN_name.py`: reads input data or earlier `processed/` outputs and writes everything it produces, QC plots included, to `processed/NNN_name/`. Number steps in run order (`000_`, `001_`, ...).
 - `processed/`: pipeline outputs, gitignored. If `processed` is set in `data_locations.local.yaml`, use `<processed>/<project_slug>/` instead.
-- `figures/figN_name.py`: reads only from `processed/*/` and writes publication figures (PDF and PNG) next to itself.
+- `figures/figN_name.py`: reads only from `processed/*/` and writes publication figures (PDF and PNG) next to itself, using the shared style `figures.mplstyle` at the repo root.
 
 Scripts are percent-format (`# %%`) `.py` files. Each starts with a docstring listing `Inputs:` and `Outputs:`. A script writes only to its own output folder, so reruns never overwrite another step. If a computation may be reused, make it a pipeline step rather than recomputing it.
 
