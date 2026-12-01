@@ -52,7 +52,7 @@
 - `copier.yml`, `DESIGN.md`, `NOTES.md` (gitignored maintainer handoff notes) and `tests/test_template.py` are excluded from generated repos (`_exclude` in `copier.yml`).
 
 **Examples**
-- The user's own example analyses go in `examples/`, read only when needed.
+- The user's own example analyses go in `examples/`, read only when needed. Alternatively, local paths (`examples:` in `data_locations.local.yaml`) or pinned GitHub links (Sources in the house style, so they are shared). External code, examples or generating code alike, is cloned to `.cache/code/` and never run (rule in AGENTS.md).
 - During setup, the agent distils them into a short `skills/domain/references/house_style.md`, to avoid loading large examples into the context every time.
 
 **Docs**

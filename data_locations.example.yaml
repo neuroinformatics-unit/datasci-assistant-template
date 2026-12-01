@@ -10,3 +10,9 @@ datasets:
 # dataset name. A GitHub link goes in skills/domain/SKILL.md instead.
 # code:
 #   <dataset_name>: /path/to/generating/repo
+
+# Optional: local example analyses (files or folders) to distil the house style
+# from, instead of copying them into examples/. GitHub links go in
+# skills/domain/references/house_style.md (Sources) instead.
+# examples:
+#   - /path/to/an/analysis.py

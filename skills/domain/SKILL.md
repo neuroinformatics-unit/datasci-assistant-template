@@ -64,5 +64,5 @@ conventions go in `references/house_style.md` instead. -->
 
 ## References
 - `references/loading_examples.md`: code to read the data.
-- `references/house_style.md`: lab coding conventions, distilled from `examples/`.
+- `references/house_style.md`: lab coding conventions, distilled from the example analyses (its Sources list links external ones).
 - `references/caveats/README.md`: caveat cards for metric proposals and adversarial checks.

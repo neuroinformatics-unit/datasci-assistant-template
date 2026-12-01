@@ -24,8 +24,8 @@ Answer the copier questions. The agent then will:
    data are, then check the paths;
 3. look at a small slice of each dataset and draft notes about it, asking you
    about terms and quality-control (QC) rules;
-4. if you put example analyses in `examples/`, it will distill your coding style from
-   them.
+4. if you give it example analyses (copied into `examples/`, local paths, or
+   GitHub links), it will distill your coding style from them.
 
 It asks before writing any file, and shows you its notes on your data and
 style for approval.
@@ -57,6 +57,12 @@ datasets:
 # dataset name. A GitHub link goes in skills/domain/SKILL.md instead.
 # code:
 #   <dataset_name>: /path/to/generating/repo
+
+# Optional: local example analyses (files or folders) to distil the house style
+# from, instead of copying them into examples/. GitHub links go in
+# skills/domain/references/house_style.md (Sources) instead.
+# examples:
+#   - /path/to/an/analysis.py
 ```
 
 - Dataset names are up to you.

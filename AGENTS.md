@@ -88,3 +88,4 @@ Scripts are percent-format (`# %%`) `.py` files. Each starts with a docstring li
 
 - Do not require template scaffolds for free-form scientific answers.
 - Browse online only when necessary for API drift, missing local references, or explicit user request.
+- External code (a dataset's generating code, linked examples): read a local path in place. Clone a GitHub link shallowly at its pinned commit into `.cache/code/<name>/` (gitignored; use `gh` for private repos), reusing an existing clone. If no commit is pinned, ask for one or record which commit you read, since newer code may not match what the user meant. Read this code; never run it.

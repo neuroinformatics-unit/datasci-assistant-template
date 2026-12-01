@@ -8,7 +8,7 @@ During the Setup stage, the agent fills in most of the project-specific data for
 | Dataset notes, derived quantities, preferred packages, terms, QC rules | `skills/domain/SKILL.md` | The agent, with your approval |
 | Code to load each dataset | `skills/domain/references/loading_examples.md` | The agent, with your approval |
 | Known pitfalls of specific metrics | `skills/domain/references/caveats/` | The agent, with your approval |
-| Your desired coding conventions | `skills/domain/references/house_style.md`, distilled from `examples/` | The agent, with your approval |
+| Your desired coding conventions | `skills/domain/references/house_style.md`, distilled from your example analyses (`examples/`, local paths, or GitHub links) | The agent, with your approval |
 | Figure style | `figures.mplstyle` | The agent, when you ask |
 | Python packages | `pyproject.toml`, via `uv add` | The agent, with your approval |
 
