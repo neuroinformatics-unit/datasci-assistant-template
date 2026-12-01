@@ -38,9 +38,11 @@ def generated_repo_path(
             data={"claude_code": claude_code},
             defaults=True,
             quiet=True,
+            unsafe=True,
         )
     assert (dst / ".claude").exists() == claude_code
-    subprocess.run(["git", "init", "-q"], cwd=dst, check=True)
+    # copier's tasks create the git repo; staging covers a skipped commit.
+    assert (dst / ".git").is_dir()
     subprocess.run(["git", "add", "-A"], cwd=dst, check=True)
     return dst
 

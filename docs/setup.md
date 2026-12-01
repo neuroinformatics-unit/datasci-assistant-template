@@ -8,7 +8,7 @@ Claude Code.
 With Claude Code:
 
 ```bash
-uvx copier copy <template-url> my-lab-analysis \
+uvx copier copy --trust <template-url> my-lab-analysis \
   && cd my-lab-analysis && claude "set up this repo"
 ```
 With another agent, replace `claude` with your agent's starting
@@ -18,7 +18,8 @@ command to reinstall itself.
 
 Answer the copier questions. The agent then will:
 
-1. set up the Python environment and git repository;
+1. set up the Python environment and pre-commit checks (copier has already
+   made the folder a git repository with an initial commit);
 2. ask where your data are and write `data_locations.local.yaml`;
 3. look at a small slice of each dataset and draft notes about it, asking you
    about terms and quality-control (QC) rules;
@@ -63,7 +64,7 @@ datasets:
 To get any updates to the skills and programmatic checks, make sure everything is committed and then run from the repo root:
 
 ```bash
-uvx copier update
+uvx copier update --trust
 ```
 
 Files you adapted (your domain notes, house style) are kept; ask the agent to

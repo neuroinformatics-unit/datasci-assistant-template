@@ -7,7 +7,7 @@
 - We use a `copier` template rather than a GitHub template or a fork.
     - Forks of public repos must stay public, which many labs may not want.
     - Unlike Github templates, `copier` gives users updates through `copier update`.
-- Users only need two `copier` commands (`copy`, `update`), in the `install` skill and `docs/setup.md`.
+- Users only need two `copier` commands (`copy`, `update`), in the `install` skill and `docs/setup.md`. Both take `--trust`, because `copier.yml` has `_tasks`: on first copy only, they `git init` the repo and make an initial commit.
 - Not a Python package (`[tool.uv] package = false`, no build system). Dev tools are a `[dependency-groups]` group, installed by plain `uv sync`. Users' analysis packages go in `dependencies` via `uv add`, approved by the user and committed with `uv.lock`; no per-domain extras.
 
 **Setup wizard**

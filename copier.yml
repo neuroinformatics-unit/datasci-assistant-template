@@ -1,8 +1,19 @@
 # Copier template config (https://copier.readthedocs.io). Users create a repo
 # with `copier copy` and pull template updates with `copier update`; see
 # skills/install/SKILL.md.
-_min_copier_version: "9.4"
+_min_copier_version: "9.5"
 _answers_file: .copier-answers.yml
+
+# On first copy only, make the new repo a git repository with an initial
+# commit. Tasks need `--trust`. The commit is skipped, with a message, if git
+# has no user.name/user.email; the agent's setup then finishes it.
+_tasks:
+  - command: git init -q -b main
+    when: "{{ _copier_operation == 'copy' }}"
+  - command: git add -A
+    when: "{{ _copier_operation == 'copy' }}"
+  - command: git commit -q -m "Initial commit from template" || echo "Initial commit skipped; the agent will finish it during setup."
+    when: "{{ _copier_operation == 'copy' }}"
 
 claude_code:
   type: bool

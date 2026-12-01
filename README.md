@@ -14,7 +14,7 @@ Create a repo for your data analysis project, then start your agent in it and
 ask it to run the setup. With Claude Code:
 
 ```bash
-uvx copier copy <template-url> my-lab-analysis \
+uvx copier copy --trust <template-url> my-lab-analysis \
   && cd my-lab-analysis && claude "set up this repo"
 ```
 
@@ -22,6 +22,11 @@ This is a plain message, not a slash command: `AGENTS.md` tells the agent to run
 the setup when asked. Inside a running session, typing `install` also works (but
 not `claude install` on the command line, which reinstalls Claude Code itself).
 Any agent that reads `AGENTS.md` works the same way.
+
+> [!WARNING]
+> `--trust` lets copier run shell commands defined in the template's
+> `copier.yml` (here: `git init` and an initial commit). Only use it with a
+> template URL you trust, and check `_tasks` in `copier.yml` if in doubt.
 
 See [docs/setup.md](docs/setup.md) for further details.
 

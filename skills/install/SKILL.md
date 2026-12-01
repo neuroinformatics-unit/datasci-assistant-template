@@ -18,7 +18,7 @@ description: Use this skill to set up this repository for a lab's data (first-ti
 
 ## First-time setup
 Run when the user types `install` or asks to set up the repo. Go step by step, explain each, and ask before writing files. `TODO(domain)` comments in `skills/domain/` say what each section needs; when you fill a section, remove its `TODO(domain):` prefix and keep the guidance.
-1. **Environment.** Run the Analysis and Version control prerequisite checks. If the repo is not a git repository yet, offer `git init` and an initial commit. Run `uv run prek install` so checks run on every commit.
+1. **Environment.** Run the Analysis and Version control prerequisite checks. `copier copy --trust` creates the git repository and an initial commit. If the repo is not a git repository, or has no commits (git had no `user.name`/`user.email`), say so and, once the user agrees, finish it yourself rather than asking the user to: `git init -b main` if needed, ask for a name and email if missing and set them for this repo only, then `git add -A` and `git commit -m "Initial commit from template"`. Then run `uv run prek install` so checks run on every commit (it needs the git repository).
 2. **Data locations.** Ask which datasets the user wants to analyse and where each is on this machine. Write them to `data_locations.local.yaml` (format in `data_locations.example.yaml`), then check every path exists. Ask whether pipeline outputs should go elsewhere (the optional `processed` key). Never overwrite paths the user already set.
 3. **Domain skill.** For each dataset, inspect a small slice: file formats, tables, fields, what one row represents, and size. Draft its row in the Datasets table of `skills/domain/SKILL.md` and a minimal example in `skills/domain/references/loading_examples.md`. Ask the user about derived quantities, domain terms, QC rules, and the independent unit, and fill in those sections. Show the drafts for approval.
 4. **Packages.** Propose candidates before asking: packages imported in `examples/`, and readers for the file formats found in step 3 (e.g. `.nwb` → `pynwb`). Ask which the lab uses and what is missing. Add approved ones with `uv add` and note them in "Packages and APIs".
@@ -27,5 +27,5 @@ Run when the user types `install` or asks to set up the repo. Go step by step, e
 
 ## Template updates
 The repo is generated from a copier template; `.copier-answers.yml` records the template source and version.
-- New repo (run by the user, outside any repo): `uvx copier copy <template-url> <new-folder>`.
-- Update to the latest template, from the repo root with a clean working tree: `uvx copier update`. Core skills (see `skills/skill-maintenance/SKILL.md`) should update without conflicts, because users do not edit them. Resolve any conflicts with the user, then propose a commit.
+- New repo (run by the user, outside any repo): `uvx copier copy --trust <template-url> <new-folder>` (`--trust` lets copier run the template's tasks, which create the git repository and an initial commit).
+- Update to the latest template, from the repo root with a clean working tree: `uvx copier update --trust`. Core skills (see `skills/skill-maintenance/SKILL.md`) should update without conflicts, because users do not edit them. Resolve any conflicts with the user, then propose a commit.
