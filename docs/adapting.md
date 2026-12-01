@@ -1,0 +1,25 @@
+# Adapting to your data
+
+Setup (see `setup.md`) fills most of this in with you. This page says where
+each kind of knowledge lives, so you know what to review or change later.
+
+| What | Where | Who edits |
+|---|---|---|
+| Where data are on this machine | `data_locations.local.yaml` | You, or the agent during setup |
+| Dataset notes, derived quantities, packages, terms, QC rules | `skills/domain/SKILL.md` | The agent, with your approval |
+| Code to load each dataset | `skills/domain/references/loading_examples.md` | The agent, with your approval |
+| Known pitfalls of specific metrics | `skills/domain/references/caveats/` | The agent, with your approval |
+| Your lab's coding conventions | `skills/domain/references/house_style.md`, distilled from `examples/` | The agent, with your approval |
+| Figure style | `figures.mplstyle` | You |
+| Python packages | `pyproject.toml`, via `uv add` | The agent, with your approval |
+
+Everything else in `skills/` (`analysis`, `install`, `exploration-confirmation`,
+`scientific-coding-style`, `skill-maintenance`) and `AGENTS.md` comes from the
+template and is updated with `copier update`. Avoid editing these: your changes
+would conflict with updates. If a rule there does not suit your data, add an
+exception to the domain skill instead, or suggest the change to the template.
+
+When the agent gets something wrong about your data, tell it. It will propose
+a durable fix to the domain skill and apply it after you approve.
+
+To see what is still unfilled: `git grep -n "TODO(domain)"`.

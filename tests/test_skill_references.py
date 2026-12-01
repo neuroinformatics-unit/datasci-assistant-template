@@ -130,9 +130,9 @@ def test_skill_frontmatter_name_matches_directory(skill_dir: str) -> None:
         ("AGENTS.md", "CLAUDE.md", "AGENTS.md"),
         (r"skills\install\SKILL.md", "AGENTS.md", "skills/install/SKILL.md"),
         (
-            "docs/data_locations.md#data-locations",
+            "docs/setup.md#data-locations",
             "skills/domain/SKILL.md",
-            "docs/data_locations.md",
+            "docs/setup.md",
         ),
         (
             "references/missing.md",
