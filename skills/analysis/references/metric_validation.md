@@ -14,7 +14,7 @@ Metric validation is a user-facing gate, not only a section inside the final scr
 Read-only repository inspection and planning are autonomous. A reply approving a clearly proposed next action authorizes that action; do not request the same approval again. If the proposed action was ambiguous, clarify before execution. Do not infer authorization for downloads, metric acceptance, scale-up, confirmation, or publication from a generic "proceed" unless that specific action was clearly proposed. Preserve the metric-validation and large-run approval points in `../SKILL.md`, and the split and confirmatory gates of `skills/exploration-confirmation/SKILL.md` when that mode is used.
 
 ## Artifact routing
-Follow the project-directory contract in `AGENTS.md`, including its configured `project_root`. Save validation scripts, diagnostics, and metric risk notes in the project directory. Proposed durable guidance changes follow `skills/skill-maintenance/SKILL.md`; analysis feedback alone does not authorize editing repo guidance.
+Follow the project directory in `AGENTS.md`: validation scripts are pipeline steps, and their diagnostics and metric risk notes go in the step's `processed/` folder. Proposed durable guidance changes follow `skills/skill-maintenance/SKILL.md`; analysis feedback alone does not authorize editing repo guidance.
 
 ## Lifecycle
 1. **Clarify the scientific intent.** Identify the scientific motivation, hypothesis or comparison, desired scale, data scope, and expected output. Ask targeted questions when these choices would materially change the answer.

@@ -92,7 +92,6 @@ NOTES.md
 
 # Machine-local config and analysis outputs
 data_locations.local.yaml
-agent.local.yaml
 
 # Secrets
 .env

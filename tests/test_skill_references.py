@@ -12,7 +12,6 @@ SKILLS_ROOT = REPO_ROOT / "skills"
 SKILL_DIR_NAMES = {p.name for p in SKILLS_ROOT.iterdir() if p.is_dir()}
 # Machine-local or per-dataset files, not expected to exist in the repo.
 LOCAL_CONFIG_FILENAMES = {
-    "agent.local.yaml",
     "data_locations.local.yaml",
 }
 REFERENCE_PATTERN = re.compile(r"`([^`\n]+)`|\[[^\]]+\]\(([^)]+)\)")
@@ -150,7 +149,7 @@ def test_skill_frontmatter_name_matches_directory(skill_dir: str) -> None:
             "skills/analysis/references/x.md",
             "skills/analysis/references/metric_semantics.md",
         ),
-        ("agent.local.yaml", "AGENTS.md", None),
+        ("data_locations.local.yaml", "AGENTS.md", None),
         ("https://example.org/doc.md", "AGENTS.md", None),
         ("projects/<project_slug>/question.md", "AGENTS.md", None),
     ],

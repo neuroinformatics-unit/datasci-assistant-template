@@ -8,6 +8,7 @@ description: Use this skill to set up this repository or check prerequisites for
 - Before the first execution of an activity, check its prerequisites. Recheck if the environment changes or a check fails.
   - Analysis: usable Python, `uv`, the project environment, and required imports.
   - Data loading: configured local data (`data_locations.local.yaml` exists and every path in it exists; format in `data_locations.example.yaml`), plus the domain-specific prerequisites listed in the "Prerequisites" section of `skills/domain/SKILL.md` (extra packages, credentials, remote access).
+  - Version control: `git`.
 - If a required item is missing, stop the dependent activity and complete setup interactively. Do not require an execution environment for conceptual answers and read-only repository inspection.
 - Interactively lead the user through installation of missing items, using `uv` unless explicitly instructed otherwise. Explain the missing item(s) and offer to install or configure them. Use tool calls to run the needed commands after approval when network, package installation, or external authentication is required.
 - Prefer `uv` for project setup. If `uv` is missing but Python is available, offer to install `uv`, then run `UV_CACHE_DIR=.uv-cache uv sync --extra dev`, adding any extras the domain skill lists. Use `uv run ...` for project commands once the environment exists.

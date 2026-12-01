@@ -2,7 +2,7 @@
 
 Draft of a domain-neutral data-analysis agent, extracted from the IBL AI Agent repo. See `NOTES.md` for status and next steps.
 
-- `AGENTS.md`: generic runtime instructions (workflow, project layout, gates).
+- `AGENTS.md`: generic runtime instructions (workflow, project layout, version control, gates).
 - Core skills (domain-neutral): `skills/analysis/`, `skills/exploration-confirmation/`, `skills/install/`, `skills/scientific-coding-style/`, `skills/skill-maintenance/`.
 - `skills/domain/`: dataset-specific notes, filled in during setup.
 
@@ -13,5 +13,3 @@ Setup: `uv sync --extra dev`, then `uv run prek install` to run the pre-commit h
 ## Not yet in this draft
 
 - A `doctor` command to check setup.
-
-Renamed identifiers vs the IBL version: `ibl-agent.local.yaml` → `agent.local.yaml`.
