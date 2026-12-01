@@ -24,6 +24,24 @@ way, just start the agent in the folder and type `install`.
 
 See [docs/setup.md](docs/setup.md) for further details.
 
+## Setup workflow
+```mermaid
+flowchart LR
+    subgraph You
+        A["copier copy"] --> B["Type install"]
+        R["Review and approve"]
+    end
+    subgraph Agent
+        C["Set up environment"] --> D["Ask where data are"]
+        D --> E["Inspect data,<br/>draft domain notes"]
+        E --> F["Propose packages,<br/>house style"]
+        F --> G(["Run checks"])
+    end
+    B --> C
+    E -.-> R
+    F -.-> R
+```
+
 ## Repository structure
 
 **For humans to read**
