@@ -97,3 +97,7 @@ NOTES.md
 data_locations.local.yaml
 agent.local.yaml
 projects/*
+
+# Secrets
+.env
+.env.*
