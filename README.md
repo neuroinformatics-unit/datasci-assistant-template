@@ -15,12 +15,13 @@ ask it to run the setup. With Claude Code:
 
 ```bash
 uvx copier copy <template-url> my-lab-analysis \
-  && cd my-lab-analysis && claude "install"
+  && cd my-lab-analysis && claude "set up this repo"
 ```
 
-`install` is a plain message, not a slash command: `AGENTS.md` tells the agent
-to run the setup when it sees it. Any agent that reads `AGENTS.md` works the same
-way, just start the agent in the folder and type `install`.
+This is a plain message, not a slash command: `AGENTS.md` tells the agent to run
+the setup when asked. Inside a running session, typing `install` also works (but
+not `claude install` on the command line, which reinstalls Claude Code itself).
+Any agent that reads `AGENTS.md` works the same way.
 
 See [docs/setup.md](docs/setup.md) for further details.
 

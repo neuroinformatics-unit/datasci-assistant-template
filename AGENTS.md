@@ -66,7 +66,7 @@ Scripts are percent-format (`# %%`) `.py` files. Each starts with a docstring li
 
 ## Installation and prerequisite checks
 
-- If the user types `install`, read `skills/install/SKILL.md`, and interactively guide the user through the installation process.
+- If the user types `install` or asks to set up the repo, read `skills/install/SKILL.md`, and interactively guide the user through the installation process.
 - Before execution, check the prerequisites for the activity using `skills/install/SKILL.md`. If a required item is missing, complete that setup before the dependent activity.
 
 ## Runtime Rules

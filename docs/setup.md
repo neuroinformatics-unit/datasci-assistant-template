@@ -9,11 +9,12 @@ With Claude Code:
 
 ```bash
 uvx copier copy <template-url> my-lab-analysis \
-  && cd my-lab-analysis && claude "install"
+  && cd my-lab-analysis && claude "set up this repo"
 ```
 With another agent, replace `claude` with your agent's starting
 command; if it does not take a first message on the command line, start the agent
-and type `install`.
+and type `install`. Don't run `claude install`: that is Claude Code's own
+command to reinstall itself.
 
 Answer the copier questions. The agent then will:
 
