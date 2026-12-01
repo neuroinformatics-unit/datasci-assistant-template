@@ -70,7 +70,7 @@ Some tests to include:
 - Check template generation (once on copier):
     - Unit tests for the template's own tooling: `scripts/check_python.py` and its Claude Code hook.
     - `copier copy` with default answers into a temp dir,
-    - then check the generated repo passes `pytest` and `prek run --all-files` (done, for both answers; the prek check skips when offline).
+    - then check the generated repo passes `pytest` and `prek run --all-files` (done, for both answers; the prek check needs network access).
 - Check the skill structure (already exists):
     - each skill's frontmatter `name` matches its folder, and
     - every skill named in `AGENTS.md`'s "Required Load Packets" exists.
