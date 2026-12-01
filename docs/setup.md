@@ -20,7 +20,8 @@ Answer the copier questions. The agent then will:
 
 1. set up the Python environment and pre-commit checks (copier has already
    made the folder a git repository with an initial commit);
-2. ask where your data are and write `data_locations.local.yaml`;
+2. create `data_locations.local.yaml` and open it for you to fill in where your
+   data are, then check the paths;
 3. look at a small slice of each dataset and draft notes about it, asking you
    about terms and quality-control (QC) rules;
 4. if you put example analyses in `examples/`, it will distill your coding style from
@@ -38,7 +39,7 @@ them later, and they do not block analysis.
 
 Datasets do not live in this repository. `data_locations.local.yaml` at the repo
 root says where they are on this machine. The YAML file is gitignored, so
-that each machine can run the same code but use potentially different paths. The agent writes the YAML file during setup, but you can also edit it yourself from a copy of the provided example:
+that each machine can run the same code but use potentially different paths. The agent creates and opens the YAML file for you during setup, but you can also create it yourself from a copy of the provided example:
 
 ```bash
 cp data_locations.example.yaml data_locations.local.yaml

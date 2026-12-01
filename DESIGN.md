@@ -12,7 +12,7 @@
 
 **Setup wizard**
 - The `copier` questions cover the "mechanical" choices. So far only one: include the Claude Code hooks (`.claude/`).
-- An agent-led setup (the `install` skill) asks the user where their data are and writes `data_locations.local.yaml` (users can also edit it by hand).
+- An agent-led setup (the `install` skill) creates `data_locations.local.yaml` from the example and opens it for the user to fill in dataset paths, then checks them (users can also give paths in chat).
 - The agent then inspects the data and drafts the domain skill, including notes on each dataset (tables, what one row represents, fields).
 - "Setup done" = the `install` prerequisite checks pass (environment, data paths). `TODO(domain)` markers appear only in the domain skill: the agent removes each as it fills the section (keeping the guidance comment) and lists leftovers at the end of setup, but they don't fail anything. Users don't need to know the convention.
 - Skills split by who edits them: core skills updated from the template (`analysis`: default workflow, loading rules, metric validation, statistics; plus `install`, `scientific-coding-style`, `skill-maintenance`) and a single user-filled `domain` skill (dataset notes, derived quantities, packages, prerequisites, domain terms, QC rules, optional remote access; caveat cards, loading examples and house style in its `references/`). Fixed name `domain`, no renaming. `domain-access` and the `AGENT_DATA_OFFLINE` mode are dropped.

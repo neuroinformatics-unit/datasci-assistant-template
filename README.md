@@ -62,7 +62,7 @@ flowchart LR
 | Path | What |
 |---|---|
 | `examples/` | Your own example analyses. The agent turns them into a short house style. |
-| `data_locations.local.yaml` (optional) | Where your data is on this machine. The agent will try to write this file during setup, but you can also edit it by hand. It is gitignored, and there is an example format in `data_locations.example.yaml`. |
+| `data_locations.local.yaml` (optional) | Where your data is on this machine. During setup the agent creates this file and opens it for you to fill in. It is gitignored, and there is an example format in `data_locations.example.yaml`. |
 
 
 **For the agent to write, humans review**
