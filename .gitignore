@@ -84,7 +84,6 @@ venv/
 
 # Linters / type checkers
 .ruff_cache/
-.mypy_cache/
 .pytest_cache/
 
 # uv

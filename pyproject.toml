@@ -31,6 +31,7 @@ dev = [
   "pytest",
   "prek",
   "ruff",
+  "ty",
 ]
 # TODO(domain): add an extra with your domain's data-access and analysis
 # packages, and list it under "Prerequisites" in skills/domain-load/SKILL.md, e.g.
@@ -79,6 +80,12 @@ fix = true
 
 [tool.ruff.format]
 docstring-code-format = true # Also format code in docstrings (e.g. examples)
+
+[tool.ty.src]
+# Pre-commit and CI type-check helper code and tests only, so scientists are
+# not blocked at commit time. Agent-written scripts are checked file by file
+# with scripts/check_python.py (see AGENTS.md).
+include = ["scripts", "tests"]
 
 [tool.codespell]
 skip = '.git,uv.lock'

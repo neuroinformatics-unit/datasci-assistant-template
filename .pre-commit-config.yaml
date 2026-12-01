@@ -28,12 +28,12 @@ repos:
           args: [ --config=pyproject.toml ]
         - id: ruff-format
           args: [ --config=pyproject.toml ]
-    - repo: https://github.com/pre-commit/mirrors-mypy
-      rev: v1.13.0
+    - repo: https://github.com/astral-sh/ty-pre-commit
+      # Type-checks the paths in [tool.ty.src] (pyproject.toml): helper code
+      # and tests, not analysis scripts.
+      rev: v0.0.114
       hooks:
-          - id: mypy
-            additional_dependencies:
-                - types-setuptools
+          - id: ty
     - repo: https://github.com/astral-sh/uv-pre-commit
       # Keeps uv.lock in sync with pyproject.toml.
       rev: 0.13.0

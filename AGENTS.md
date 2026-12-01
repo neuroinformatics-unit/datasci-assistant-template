@@ -119,6 +119,7 @@ At the start of a session, check whether `AGENT_DATA_OFFLINE` equals `1`. If so:
 ## Runtime Rules
 
 - Run autonomously for repository inspection, planning drafts, and code generation; do not ask the user to run shell commands manually.
+- After writing or editing a Python file, run `uv run python scripts/check_python.py <file>` and fix what it reports. Some agents (e.g. Claude Code, via `.claude/hooks/`) run it automatically.
 - Within an authorized stage, complete the requested artifacts, run relevant checks, and fix failures caused by your changes; pause at the next applicable scientific approval gate. Once checks pass, repeat or broaden them only for new changes, failures, or unresolved concerns.
 - Do not connect to remote data services for default free-form questions unless the user asks for execution or live data.
 - Use the standard APIs listed in `skills/domain-load/SKILL.md` before writing custom loaders.
