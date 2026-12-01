@@ -13,6 +13,6 @@ Setup: `uv sync --extra dev`, then `uv run prek install` to run the pre-commit h
 ## Not yet in this draft
 
 - `data_locations.example.yaml` and an example `schema.yaml` (referenced by `docs/data_locations.md`).
-- The Python package (config resolution, `doctor`). `docs/data_locations.md` uses placeholders until then.
+- A `doctor` command to check setup.
 
 Renamed identifiers vs the IBL version: `IBL_AGENT_DATA_OFFLINE` → `AGENT_DATA_OFFLINE`, `IBL_AGENT_DATA_LOCATIONS` → `AGENT_DATA_LOCATIONS`, `ibl-agent.local.yaml` → `agent.local.yaml`.

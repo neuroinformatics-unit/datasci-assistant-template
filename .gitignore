@@ -79,9 +79,6 @@ venv/
 # OS
 .DS_Store
 
-# written by setuptools-scm
-**/_version.py
-
 # Linters / type checkers
 .ruff_cache/
 .pytest_cache/
