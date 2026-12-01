@@ -81,4 +81,4 @@ uv run pytest                    # run tests
 
 ## Next steps
 * evals of the agent's behaviour (see `DESIGN.md`).
-* an optional exploration/confirmation mode for confirmatory hypothesis testing: split the data along independent replicates, explore and lock statistical tests on one subset, then run them once on the other. A draft skill was removed in the commit that added this note; recover it from git history.
+* an optional exploration/confirmation mode for confirmatory hypothesis testing: split the data along independent replicates, explore and lock statistical tests on one subset, then run them once on the other. A draft skill based on a similar one from IBL AI agent was removed in commit `2509bc1`; recover it with `git checkout 2509bc1~1 -- skills/exploration-confirmation`.
