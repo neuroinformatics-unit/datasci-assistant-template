@@ -11,11 +11,12 @@ during setup. Adapted from the
 ## Quickstart
 
 Create a repo for your data analysis project, then start your agent in it and
-ask it to run the setup. With Claude Code:
+ask it to run the setup.
+
+With Claude Code, from the project directory the command is:
 
 ```bash
-uvx copier copy --trust <template-url> my-lab-analysis \
-  && cd my-lab-analysis && claude "set up this repo"
+uvx copier copy --trust <template-url> . && claude "set up this repo"
 ```
 
 This is a plain message, not a slash command: `AGENTS.md` tells the agent to run
