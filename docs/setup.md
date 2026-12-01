@@ -52,12 +52,20 @@ datasets:
 
 # Optional: where pipeline outputs go. Default: processed/ inside each project.
 # processed: /path/to/scratch/processed
+
+# Optional: local checkout of the code that generated a dataset, keyed by
+# dataset name. A GitHub link goes in skills/domain/SKILL.md instead.
+# code:
+#   <dataset_name>: /path/to/generating/repo
 ```
 
 - Dataset names are up to you.
 - The agent writes notes about each dataset in `skills/domain/SKILL.md`, which
   is committed, so they are shared across machines.
 - Notes that only apply to this machine can go in a YAML comment.
+- Optionally, point the agent at the code that generated a dataset (a local
+  checkout under `code:`, or a GitHub link it records in the domain skill), so
+  it can answer questions about the data from the code instead of asking you.
 - You can optionally set a `processed` folder to be outside the repo. This may be convenient for example if pipeline outputs are too large for the repo folder.
 
 ## Updating from the template

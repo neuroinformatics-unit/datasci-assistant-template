@@ -36,7 +36,7 @@
 - Gitignore `processed/` entirely (QC figures included) and the PDF/PNG/SVG outputs in `figures/`: scripts can regenerate them. If outputs are too large for the repo folder, `processed/` can point to another location (e.g. a server or scratch disk) set in `data_locations.local.yaml`.
 
 **Data locations**
-- `data_locations.local.yaml` (gitignored) maps each dataset name to a path, plus an optional `processed` path. It is the only list of available datasets; names are up to the user. Scripts read it directly with `yaml`; no resolver helper.
+- `data_locations.local.yaml` (gitignored) maps each dataset name to a path, plus an optional `processed` path and optional `code:` paths to local checkouts of the code that generated each dataset (a GitHub link and commit go in the domain skill's Datasets table, since they are shared across machines). It is the only list of available datasets; names are up to the user. Scripts read it directly with `yaml`; no resolver helper.
 - The domain skill's dataset inventory holds optional notes keyed by the same names; for datasets without notes, the agent inspects the files. Notes stay out of the YAML because they should be versioned and shared across machines.
 - Single-file goal: the YAML is the only config file users edit by hand (and the agent can write it). Users also drop their own analyses into `examples/`; everything else (domain skill, house style, `figures.mplstyle`) the agent edits with approval. The agent drafts and updates the inventory notes, with approval.
 - Dropped from IBL: config lookup chain (`AGENT_DATA_LOCATIONS`, per-project overrides), version folders with `preferred_version`, and required `schema.yaml` per dataset. To pin a version, point the path at its folder.

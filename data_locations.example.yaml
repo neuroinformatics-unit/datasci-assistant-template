@@ -5,3 +5,8 @@ datasets:
 
 # Optional: where pipeline outputs go. Default: processed/ inside each project.
 # processed: /path/to/scratch/processed
+
+# Optional: local checkout of the code that generated a dataset, keyed by
+# dataset name. A GitHub link goes in skills/domain/SKILL.md instead.
+# code:
+#   <dataset_name>: /path/to/generating/repo
