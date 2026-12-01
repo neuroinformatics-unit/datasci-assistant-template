@@ -98,7 +98,7 @@ dataset roots, agents and scripts should not overwrite them.
 ## Provenance and access
 
 Record the dataset name, version, and data scope used in every analysis; reports
-list them in `data_version` (see `skills/report/SKILL.md`). Never put local paths
+list them in `data_version`. Never put local paths
 in reports.
 
 If an analysis requires private or access-controlled data, the agent should say

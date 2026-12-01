@@ -62,7 +62,7 @@ def _resolve_reference(raw_path: str, source: Path) -> Path | None:
         "CLAUDE.md",
     }:
         return (REPO_ROOT / cleaned).resolve()
-    # Skill-relative shorthand, e.g. `report/SKILL.md`.
+    # Skill-relative shorthand, e.g. `install/SKILL.md`.
     if cleaned.split("/", 1)[0] in SKILL_DIR_NAMES:
         return (SKILLS_ROOT / cleaned).resolve()
     # Sibling file inside a references/ folder, e.g. `metric_semantics.md`.
@@ -129,9 +129,9 @@ def test_skill_frontmatter_name_matches_directory(skill_dir: str) -> None:
 @pytest.mark.parametrize(
     ("raw_path", "source", "expected"),
     [
-        ("skills/report/SKILL.md", "AGENTS.md", "skills/report/SKILL.md"),
+        ("skills/install/SKILL.md", "AGENTS.md", "skills/install/SKILL.md"),
         ("AGENTS.md", "CLAUDE.md", "AGENTS.md"),
-        (r"skills\report\SKILL.md", "AGENTS.md", "skills/report/SKILL.md"),
+        (r"skills\install\SKILL.md", "AGENTS.md", "skills/install/SKILL.md"),
         (
             "docs/data_locations.md#overrides",
             "skills/domain-load/SKILL.md",

@@ -19,7 +19,7 @@ Keep the skill system compact enough to load quickly and precise enough to answe
 - `skills/*/references/*.md`: technical details, API patterns, rubrics, and conditional deep dives.
 - `docs/`: long reports, design notes, and historical explanations.
 
-Core skills (`exploration-confirmation`, `report`, `install`, `scientific-coding-style`, `skill-maintenance`) stay domain-neutral. Domain-specific guidance belongs in the domain pack (`skills/<domain>-access`, `skills/<domain>-load`, `skills/<domain>-analyze`).
+Core skills (`exploration-confirmation`, `install`, `scientific-coding-style`, `skill-maintenance`) stay domain-neutral. Domain-specific guidance belongs in the domain pack (`skills/<domain>-access`, `skills/<domain>-load`, `skills/<domain>-analyze`).
 
 ## Brevity policy
 - Prefer one canonical source for each rule; other files should link to it.
@@ -50,7 +50,7 @@ When a skill edit materially grows a file or the tree:
 
 ## Quality gates
 - A future agent should know which file to read next without loading the whole tree.
-- Runtime paths should favor the domain pack skills and `report`; maintainer notes should stay out of normal scientific answers.
+- Runtime paths should favor the domain pack skills; maintainer notes should stay out of normal scientific answers.
 - Every skill edit should leave the tree clearer, better organized, or intentionally more complete. If it grows the tree, the added value should be explicit.
 
 ## Durable Instruction Maintenance

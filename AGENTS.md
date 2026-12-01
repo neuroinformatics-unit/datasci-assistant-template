@@ -13,7 +13,6 @@ Project planning files, data splits, execution preflight, and analysis approval 
 
 - Exploratory analysis to refine or change the original question in view of the data, define precise hypotheses, and provide preliminary evidence.
 - Confirmatory analysis to statistically confirm hypotheses.
-- Report writing.
 
 ## Be flexible
 
@@ -56,7 +55,6 @@ Only mention reading a skill or reference file when it materially changes what t
 Empirical analysis project:
 - `skills/exploration-confirmation/SKILL.md`
 - `skills/domain-analyze/SKILL.md`
-- `skills/report/SKILL.md` when reporting results
 
 Scientific code generation or review:
 - `skills/scientific-coding-style/SKILL.md`
@@ -91,7 +89,7 @@ nowhere else.
 
 For new projects, choose a URL-safe `<project_slug>` matching
 `[a-z0-9]+(?:-[a-z0-9]+)*` (e.g. `response-latency-by-condition`) at creation time,
-so report URLs can reuse it. Preserve existing project directories.
+so it can be reused in branch names. Preserve existing project directories.
 
 - `<project_root>/<project_slug>/question.md` a dynamic document containing the original question, current refined explication, definitions of terms, and definition of exploration and confirmation sets;
 - `<project_root>/<project_slug>/TODO.md` for a sequential list of steps performed and planned. Change [ ] to [X] on completion and list output files generated. You can change future plans in the list but do not change descriptions of steps already performed;
@@ -99,8 +97,6 @@ so report URLs can reuse it. Preserve existing project directories.
 - `<project_root>/<project_slug>/artifacts` for things like intermediate npy files for later reuse;
 - `<project_root>/<project_slug>/exploratory-analyses` for Python files, validation diagnostics, risk notes, and outputs of exploratory analyses;
 - `<project_root>/<project_slug>/confirmatory-analyses` for Python files and outputs of confirmatory analyses;
-- `<project_root>/<project_slug>/report.qmd` for Quarto source; optional `report.pdf` alongside it when requested;
-- `<project_root>/<project_slug>/report/` for the rendered HTML report (`report.html`), public `manifest.json` metadata (see `skills/report/SKILL.md`), and required web assets only; keep source documents and private notes outside this publishable directory;
 - `<project_root>/<project_slug>/instruction-suggestions.md` for proposed durable guidance changes, when useful.
 
 ## File naming
@@ -110,7 +106,7 @@ Within these directories, name Python and output files numerically prefixed to i
 ## Installation and preflight
 
 - If the user types `install`, read `skills/install/SKILL.md`, and interactively guide the user through the installation process.
-- Before execution, check the prerequisites for the activity using `skills/install/SKILL.md`. If a required item is missing, complete that setup before the dependent activity; missing rendering or publishing tools do not block local analysis.
+- Before execution, check the prerequisites for the activity using `skills/install/SKILL.md`. If a required item is missing, complete that setup before the dependent activity.
 
 ## Data-offline mode
 

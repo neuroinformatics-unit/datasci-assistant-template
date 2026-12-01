@@ -75,11 +75,3 @@ For ideas: `skills/exploration-confirmation/references/confirmatory-analysis-ide
 Once the user has agreed to our locked tests, we run them on the confirmation set to determine if they were actually valid. Usually this will lead to one p-value per hypothesis.
 
 **DO NOT PROCEED TO CONFIRMATORY ANALYSIS WITHOUT EXPLICIT USER APPROVAL**
-
-# Report writing
-
-Finally, write a report following `skills/report/SKILL.md`. This need not describe the historical sequence of exploratory steps that led to our hypotheses, but instead lead the reader through a series of logical steps to didactically introduce the questions that were addressed, the approach used to answer it, and the conclusion. It should include plentiful graphics, such as:
-
-- illustrations of metrics computed from the data, for example for individual units or replicates
-- plots suggesting effects for example replicates, usually from the exploration set
-- plots demonstrating whether the effects hold reliably in the confirmation set.
