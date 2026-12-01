@@ -56,4 +56,5 @@ Do not connect unless the user asks for live data. -->
 
 ## References
 - `references/loading_examples.md`: code to read the data.
+- `references/house_style.md`: lab coding conventions, distilled from `examples/`.
 - `references/caveats/README.md`: caveat cards for metric proposals and adversarial checks.

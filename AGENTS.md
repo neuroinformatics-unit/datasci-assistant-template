@@ -29,6 +29,7 @@ Empirical analysis project:
 
 Scientific code generation or review:
 - `skills/scientific-coding-style/SKILL.md`
+- `skills/domain/references/house_style.md`
 
 Ambiguous scientific metric:
 - `skills/analysis/references/metric_semantics.md`
