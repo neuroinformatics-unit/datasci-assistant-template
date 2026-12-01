@@ -7,18 +7,18 @@
 - We use a `copier` template rather than a GitHub template or a fork.
     - Forks of public repos must stay public, which many labs may not want.
     - Unlike Github templates, `copier` gives users updates through `copier update`.
-- Users only need two `copier` commands, which go in the `install` skill.
+- Users only need two `copier` commands (`copy`, `update`), in the `install` skill and `docs/setup.md`.
 - Not a Python package (`[tool.uv] package = false`, no build system). Dev tools are a `[dependency-groups]` group, installed by plain `uv sync`. Users' analysis packages go in `dependencies` via `uv add`, approved by the user and committed with `uv.lock`; no per-domain extras.
 
 **Setup wizard**
-- The `copier` questions cover the "mechanical" choices.
+- The `copier` questions cover the "mechanical" choices. So far only one: include the Claude Code hooks (`.claude/`).
 - An agent-led setup (the `install` skill) asks the user where their data are and writes `data_locations.local.yaml` (users can also edit it by hand).
 - The agent then inspects the data and drafts the domain skill, including notes on each dataset (tables, what one row represents, fields).
 - "Setup done" = the `install` preflight passes (environment, data paths). `TODO(domain)` markers guide the agent through setup and are listed if left undone, but don't fail anything.
 - Skills split by who edits them: core `analysis` (default workflow, loading rules, metric validation, statistics; updated from the template) and a single user-filled `domain` skill (dataset notes, derived quantities, packages, prerequisites, domain terms, QC rules, optional remote access; caveat cards and loading examples in its `references/`). Fixed name `domain`, no renaming. `domain-access` and the `AGENT_DATA_OFFLINE` mode are dropped.
 
 **Default workflow**
-- Clarify → plan → test small → scale up → figures → report.
+- Clarify → plan → test small → scale up → figures.
 - Keep the generic science habits: validate metrics with diagnostic plots, state the statistical unit, avoid pseudoreplication, explain parameter choices, and check with the user before large runs.
 - Drop the data split and the exploratory/confirmatory phases from the default. They could come back later as an optional mode.
 
@@ -29,8 +29,8 @@
 **Code layout**
 - Two kinds of script, both percent-format (`# %%`) `.py` files:
   - `pipeline/NNN_name.py` writes everything it produces, QC plots included, to `processed/NNN_name/`.
-  - `figures/figN_name.py` reads only from `processed/*/` and writes publication figures as PDF and PNG, using a shared `.mplstyle`.
-- Every script starts with a docstring listing its inputs and outputs in a structured way.
+  - `figures/figN_name.py` reads only from `processed/*/` and writes publication figures as PDF and PNG, using the shared `figures.mplstyle` at the repo root.
+- Every script starts with a docstring listing its inputs and outputs in a structured way (templates in `skills/analysis/references/script_template.md`).
 - Gitignore `processed/` entirely (QC figures included) and the PDF/PNG/SVG outputs in `figures/`: scripts can regenerate them. If outputs are too large for the repo folder, `processed/` can point to another location (e.g. a server or scratch disk) set in `data_locations.local.yaml`.
 
 **Data locations**
@@ -48,7 +48,7 @@
 
 **Examples**
 - The user's own example analyses go in `examples/`, read only when needed.
-- During setup, the agent distils them into a short `house_style.md`, to avoid loading large examples into the context every time.
+- During setup, the agent distils them into a short `skills/domain/references/house_style.md`, to avoid loading large examples into the context every time.
 
 **Docs**
 - Three Markdown pages: setup, adapting to your data, and day-to-day workflow. No docs site for now.
@@ -70,12 +70,12 @@ Some tests to include:
 - Check template generation (once on copier):
     - Unit tests for the template's own tooling: `scripts/check_python.py` and its Claude Code hook.
     - `copier copy` with default answers into a temp dir,
-    - then check the generated repo passes `prek run --all-files` and `pytest`. This is the most valuable test for a template.
+    - then check the generated repo passes `pytest` (done, for both answers). `prek run --all-files` is not run: it needs network to install hook environments.
 - Check the skill structure (already exists):
     - each skill's frontmatter `name` matches its folder, and
     - every skill named in `AGENTS.md`'s "Required Load Packets" exists.
 
-**Evals**
+**Evals** (not implemented yet)
 - A small synthetic dataset with a planted effect, which doubles as the tutorial.
 - Check first from the files the agent leaves behind: layout, `TODO.md` updated, commits made, user consulted before large runs.
 - Use an LLM judge only for quality. Run evals headless with `claude -p`.
