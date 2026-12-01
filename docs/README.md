@@ -1,1 +1,1 @@
-This are docs for humans to read
+These are docs for humans to read
