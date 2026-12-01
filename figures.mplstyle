@@ -1,6 +1,10 @@
 # Shared Matplotlib style for publication figures (figures/*.py):
 #   plt.style.use(REPO_ROOT / "figures.mplstyle")
 # Edit to match your lab's or journal's conventions.
+# Not a standard style; values are common publication defaults. References:
+#   Nature figure guide:  https://research-figure-guide.nature.com/
+#   Cell Press figures:   https://www.cell.com/information-for-authors/figure-guidelines
+#   SciencePlots styles:  https://github.com/garrettj403/SciencePlots
 
 figure.dpi: 150
 savefig.dpi: 300
