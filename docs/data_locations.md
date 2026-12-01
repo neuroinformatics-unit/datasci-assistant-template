@@ -22,7 +22,7 @@ datasets:
 - This is the only file you need to edit.
   - The agent reads this file to see which datasets
   exist.
-  - The agent will write notes about each of the datasets in the "Dataset inventory" of `skills/domain-load/SKILL.md`, which is committed so
+  - The agent will write notes about each of the datasets in the "Dataset inventory" of `skills/domain/SKILL.md`, which is committed so
   they are shared across machines.
   - The YAML file is not committed since it includes local paths. Therefore notes about datasets that only apply to this machine can go in a YAML comment.
 - Optionally you can set `processed`, which by default is set under the project folder.

@@ -16,13 +16,13 @@ The data will typically consist of *replicates* that can be treated as statistic
 
 The definition of a replicate will depend on the question being asked. Example: for a question about measurement site X in condition Y, the replicates could be sessions with enough high-quality data from site X in condition Y; other sessions would not be used at all.
 
-What counts as an independent replicate in this dataset, and the recommended split unit, are given in the "Replicates and split units" section of `skills/domain-load/SKILL.md`.
+Check the QC rules in `skills/domain/SKILL.md` for what counts as an independent replicate in this dataset; otherwise agree it with the user.
 
 # Data split
 
 Before beginning an analysis, split the dataset into an *exploration set* and a *confirmation set*. The exploration set should contain enough replicates to refine scientific hypotheses and metrics, estimate replicate-to-replicate variability, and define a statistical test that will plausibly show significance on the confirmation set. The confirmation set should be large enough for good statistical power, and cover every condition, group, or location the question needs to compare.
 
-Finding a good replicate definition and data split is essential, and sometimes itself requires research. Split along the unit recommended in `skills/domain-load/SKILL.md`, and use any exploration subsets it lists (e.g. a standardized pilot cohort) where they suit the question. For questions requiring comparison across many groups or locations, the confirmation set should contain all of them. Stop and discuss with the user before starting exploratory analysis.
+Finding a good replicate definition and data split is essential, and sometimes itself requires research. Split along the independent replicate unit. For questions requiring comparison across many groups or locations, the confirmation set should contain all of them. Stop and discuss with the user before starting exploratory analysis.
 
 **IMPORTANT** Do **NOT** start analysis until the user has approved a split strategy.
 

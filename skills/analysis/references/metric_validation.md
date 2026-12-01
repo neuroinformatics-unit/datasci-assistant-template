@@ -11,14 +11,14 @@ Metric validation means showing that the metric measures the intended quantity f
 Metric validation is a user-facing gate, not only a section inside the final script or report. For custom, ambiguous, proxy, stored-derived, event-aligned, trial-aligned, or state metrics, produce the graphical validation diagnostics first, present them to the user, and wait for feedback before writing or running the main downstream analysis. Continue without waiting only when the user explicitly requests a quick draft, explicitly says to skip validation, or explicitly delegates continuation after seeing the diagnostic plan or metric risk note.
 
 ## Stepwise consent for open-ended analyses
-Read-only repository inspection and planning are autonomous. A reply approving a clearly proposed next action authorizes that action; do not request the same approval again. If the proposed action was ambiguous, clarify before execution. Do not infer authorization for downloads, metric acceptance, scale-up, confirmation, or publication from a generic "proceed" unless that specific action was clearly proposed. Preserve the split, metric-validation, large-run, and confirmatory approval gates in `AGENTS.md` and `skills/exploration-confirmation/SKILL.md`.
+Read-only repository inspection and planning are autonomous. A reply approving a clearly proposed next action authorizes that action; do not request the same approval again. If the proposed action was ambiguous, clarify before execution. Do not infer authorization for downloads, metric acceptance, scale-up, confirmation, or publication from a generic "proceed" unless that specific action was clearly proposed. Preserve the metric-validation and large-run approval points in `../SKILL.md`, and the split and confirmatory gates of `skills/exploration-confirmation/SKILL.md` when that mode is used.
 
 ## Artifact routing
-Follow the project-directory contract in `AGENTS.md`, including its configured `project_root`. Put validation scripts, diagnostics, and metric risk notes in `exploratory-analyses/`, and reusable intermediate computations in `artifacts/`. Proposed durable guidance changes follow `skills/skill-maintenance/SKILL.md`; analysis feedback alone does not authorize editing repo guidance.
+Follow the project-directory contract in `AGENTS.md`, including its configured `project_root`. Save validation scripts, diagnostics, and metric risk notes in the project directory. Proposed durable guidance changes follow `skills/skill-maintenance/SKILL.md`; analysis feedback alone does not authorize editing repo guidance.
 
 ## Lifecycle
 1. **Clarify the scientific intent.** Identify the scientific motivation, hypothesis or comparison, desired scale, data scope, and expected output. Ask targeted questions when these choices would materially change the answer.
-2. **Propose metrics before coding.** List plausible operational definitions. For each one, state event anchors/windows, row grain, QC/population scope, denominators, available data source, and whether it is direct, operationalized, or a proxy.
+2. **Propose metrics before coding.** List plausible operational definitions. For each one, state event anchors/windows, what one row represents, QC/population scope, denominators, available data source, and whether it is direct, operationalized, or a proxy.
 3. **Recommend a default, not a guess.** If one metric is clearly best, say why. If alternatives are scientifically different, ask the user to choose before full analysis.
 4. **Validate metrics first.** Before downstream analysis, inspect a few example replicates/units/trials and make graphical diagnostics showing the source signal, event anchor/window, derived metric value, and failure modes.
 5. **Present diagnostics and pause.** Show the rendered validation figures, metric values, coverage/failure modes, and a free-text metric risk note to the user. Ask whether to proceed, revise, or stop before implementing or running the main analysis.
@@ -39,9 +39,9 @@ Validation scripts should make this staging explicit with constants such as `MAX
 
 ## Clarification triggers
 Ask the user or produce a narrow metric proposal when the answer depends on:
-- ambiguous scientific terms such as response, latency, modulation, selectivity, engagement, strongest group, good unit, or reliability (see the domain-terms table in `../SKILL.md`);
+- ambiguous scientific terms such as response, latency, modulation, selectivity, engagement, strongest group, good unit, or reliability (see the domain-terms table in `../../domain/SKILL.md`);
 - event anchor/window choices;
-- the output grain (e.g. trial, unit, session, subject, group);
+- what one output row represents (e.g. trial, unit, session, subject, group);
 - QC thresholds or inclusion/exclusion scope;
 - whether a stored derived feature is acceptable or recomputation is needed;
 - the statistical unit of independent variability;
@@ -52,10 +52,10 @@ For each proposed metric, state:
 - scientific quantity being approximated;
 - direct / operationalized / proxy classification (see `metric_semantics.md`);
 - event anchor, baseline window, response/search window, and sign convention when applicable;
-- input grain and output row grain;
+- what one row represents in the input and in the output;
 - QC filters, denominators, and missing-modality handling;
 - whether it uses shipped aggregates, per-replicate files, raw signals, or recomputation;
-- applicable scientific caveats from `scientific_caveats/` and why they matter here;
+- applicable scientific caveats from `../../domain/references/caveats/` and why they matter here;
 - independent unit for statistical inference and what would be pseudoreplication.
 
 ## Metric-validation diagnostic expectations
@@ -86,4 +86,4 @@ Do not treat a final combined analysis figure as satisfying this gate if the use
 If the user explicitly asks for a quick script, draft implementation, non-executed scaffold, or says to skip validation, proceed without waiting for approval, but keep assumptions visible in constants, Methods, Caveats, and TODOs. Never present a quick-draft or unvalidated metric as a validated scientific choice.
 
 ## Statistical unit rule
-Before statistical tests or population-level claims, state the independent unit of variability. Trials nested in a session, units nested in a session or subject, and groups summarized from the same sessions are not automatically independent population samples. The domain's replicate definition is in the "Replicates and split units" section of `../../domain-load/SKILL.md`.
+Before statistical tests or population-level claims, state the independent unit of variability. Trials nested in a session, units nested in a session or subject, and groups summarized from the same sessions are not automatically independent population samples. Check the domain skill's QC rules (`../../domain/SKILL.md`) for what counts as an independent unit in this data; otherwise agree it with the user.

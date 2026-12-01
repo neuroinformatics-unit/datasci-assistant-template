@@ -1,18 +1,14 @@
 # Data Analysis Agent Runtime Instructions
 
 <!--
-Template file. Search for `TODO(domain)` and fill in each marker for your
-dataset. Rename the `skills/domain-*` directories to `skills/<domain>-*` and
-update the paths in "Required Load Packets" to match.
+Template file. Dataset-specific knowledge goes in `skills/domain/SKILL.md`;
+the install skill guides filling it in. Search for `TODO(domain)` for the rest.
 -->
 
 ## Scientific Workflow
 
-For empirical scientific analysis projects, follow `skills/exploration-confirmation/SKILL.md`.
-Project planning files, data splits, execution preflight, and analysis approval gates apply to these projects. Conceptual scientific answers still require applicable metric semantics and caveats, but no project scaffold or execution preflight. Repository maintenance follows `skills/skill-maintenance/SKILL.md` when changing guidance.
-
-- Exploratory analysis to refine or change the original question in view of the data, define precise hypotheses, and provide preliminary evidence.
-- Confirmatory analysis to statistically confirm hypotheses.
+For empirical scientific analysis projects, follow `skills/analysis/SKILL.md`. Only when the user wants to statistically confirm hypotheses and the data have enough independent replicates, also follow `skills/exploration-confirmation/SKILL.md` (data split, locked tests).
+Project planning files, execution preflight, and analysis approval points apply to these projects. Conceptual scientific answers still require applicable metric semantics and caveats, but no project scaffold or execution preflight. Repository maintenance follows `skills/skill-maintenance/SKILL.md` when changing guidance.
 
 ## Be flexible
 
@@ -28,7 +24,7 @@ Before performing a large run, estimate how long it will take based on previous 
 
 ## Save intermediate results
 
-Prefer derived datasets the repository already ships over recomputing them; the domain pack lists these (see `skills/domain-load/SKILL.md`). Save other reusable computations in the project's `artifacts/` directory (see Project directory). Keep checkpoints incremental so new computations can be added without rerunning existing ones.
+Prefer derived datasets the repository already ships over recomputing them; the domain skill lists these (see `skills/domain/SKILL.md`). Save other reusable computations in the project's `artifacts/` directory (see Project directory). Keep checkpoints incremental so new computations can be added without rerunning existing ones.
 
 Do this whenever you think the results of a computation will possibly be used again. If you find yourself running a computation twice, that is a sign you should have saved an artifact.
 
@@ -53,20 +49,20 @@ Only mention reading a skill or reference file when it materially changes what t
 ## Required Load Packets
 
 Empirical analysis project:
-- `skills/exploration-confirmation/SKILL.md`
-- `skills/domain-analyze/SKILL.md`
+- `skills/analysis/SKILL.md`
+- `skills/domain/SKILL.md`
+- `skills/exploration-confirmation/SKILL.md` only for confirmatory hypothesis testing
 
 Scientific code generation or review:
 - `skills/scientific-coding-style/SKILL.md`
 
 Ambiguous scientific metric:
-- `skills/domain-analyze/references/metric_semantics.md`
-- applicable caveat cards under `skills/domain-analyze/references/scientific_caveats/`
+- `skills/analysis/references/metric_semantics.md`
+- applicable caveat cards under `skills/domain/references/caveats/`
 
 Data loading:
-- `skills/domain-access/SKILL.md` when endpoint, auth, or query mode matters
-- `skills/domain-load/SKILL.md`
-- `docs/data_locations.md` when local data paths are needed
+- `skills/analysis/SKILL.md` (Loading data)
+- `skills/domain/SKILL.md`
 
 <!-- TODO(domain): add packets for specialised tasks, one block per task type, e.g.
 Raw signal preprocessing:
@@ -108,36 +104,17 @@ Within these directories, name Python and output files numerically prefixed to i
 - If the user types `install`, read `skills/install/SKILL.md`, and interactively guide the user through the installation process.
 - Before execution, check the prerequisites for the activity using `skills/install/SKILL.md`. If a required item is missing, complete that setup before the dependent activity.
 
-## Data-offline mode
-
-At the start of a session, check whether `AGENT_DATA_OFFLINE` equals `1`. If so:
-- Work from configured local datasets only.
-- Do not make remote API calls, run dataset download scripts, or fetch data from any other remote source.
-- Follow the domain-specific offline rules in `skills/domain-access/SKILL.md` (e.g. which client constructors are cache-only).
-- If required data is missing, ask the user to provide it.
-
 ## Runtime Rules
 
 - Run autonomously for repository inspection, planning drafts, and code generation; do not ask the user to run shell commands manually.
 - After writing or editing a Python file, run `uv run python scripts/check_python.py <file>` and fix what it reports. Some agents (e.g. Claude Code, via `.claude/hooks/`) run it automatically.
 - Within an authorized stage, complete the requested artifacts, run relevant checks, and fix failures caused by your changes; pause at the next applicable scientific approval gate. Once checks pass, repeat or broaden them only for new changes, failures, or unresolved concerns.
 - Do not connect to remote data services for default free-form questions unless the user asks for execution or live data.
-- Use the standard APIs listed in `skills/domain-load/SKILL.md` before writing custom loaders.
+- Use the packages and APIs listed in `skills/domain/SKILL.md` before writing custom loaders.
 - Keep scripts minimal: direct imports, constants, linear load -> compute -> summarize -> plot flow.
 - If generation partially fails, keep the partial artifact and report what succeeded/failed.
-
-## Dataset Defaults
-
-When selecting or loading data, or designing or implementing analyses:
-- resolve dataset paths from `data_locations.local.yaml` (format in `data_locations.example.yaml`);
-- prefer the newest semantically sufficient user-local dataset surface;
-- use local-dataset scripts over remote-loading scripts when the needed fields are present;
-- mention dataset path/version in methods or caveats;
-- default to single-agent adversarial review before code and after code/results when feasible;
-- use subagents only when the user explicitly asks for subagents, delegation, parallel reviewers, or equivalent wording.
-
-<!-- TODO(domain): add dataset-specific defaults here only if they apply to every
-analysis; otherwise put them in `skills/domain-load/SKILL.md`. -->
+- Default to single-agent adversarial review before code and after code/results when feasible.
+- Use subagents only when the user explicitly asks for subagents, delegation, parallel reviewers, or equivalent wording.
 
 ## Scope Boundaries
 

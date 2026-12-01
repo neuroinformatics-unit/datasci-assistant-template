@@ -19,4 +19,4 @@ When exploring population-level effects, consider heatmaps with one row per unit
 # Jittering
 In scatter plots, discrete variables should be jittered.
 
-<!-- TODO(domain): add plot ideas specific to your data type, or list them in the domain pack and link here. -->
+<!-- Plot ideas specific to your data type belong in `skills/domain/SKILL.md`. -->

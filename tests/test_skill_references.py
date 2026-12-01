@@ -112,7 +112,7 @@ def test_routing_table_skills_exist() -> None:
 
 @pytest.mark.parametrize("skill_dir", sorted(SKILL_DIR_NAMES))
 def test_skill_frontmatter_name_matches_directory(skill_dir: str) -> None:
-    """Catches half-done renames, e.g. `domain-load/` -> `<domain>-load/`."""
+    """Catches half-done renames of a skill directory."""
     skill_md = SKILLS_ROOT / skill_dir / "SKILL.md"
     assert skill_md.exists(), f"skills/{skill_dir}/ has no SKILL.md"
     name = re.search(
@@ -132,23 +132,23 @@ def test_skill_frontmatter_name_matches_directory(skill_dir: str) -> None:
         (r"skills\install\SKILL.md", "AGENTS.md", "skills/install/SKILL.md"),
         (
             "docs/data_locations.md#data-locations",
-            "skills/domain-load/SKILL.md",
+            "skills/domain/SKILL.md",
             "docs/data_locations.md",
         ),
         (
             "references/missing.md",
-            "skills/domain-load/SKILL.md",
-            "skills/domain-load/references/missing.md",
+            "skills/domain/SKILL.md",
+            "skills/domain/references/missing.md",
         ),
         (
-            "../../domain-load/SKILL.md",
-            "skills/domain-analyze/references/x.md",
-            "skills/domain-load/SKILL.md",
+            "../../domain/SKILL.md",
+            "skills/analysis/references/x.md",
+            "skills/domain/SKILL.md",
         ),
         (
             "metric_semantics.md",
-            "skills/domain-analyze/references/x.md",
-            "skills/domain-analyze/references/metric_semantics.md",
+            "skills/analysis/references/x.md",
+            "skills/analysis/references/metric_semantics.md",
         ),
         ("agent.local.yaml", "AGENTS.md", None),
         ("https://example.org/doc.md", "AGENTS.md", None),

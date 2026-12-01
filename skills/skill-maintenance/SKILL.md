@@ -19,13 +19,13 @@ Keep the skill system compact enough to load quickly and precise enough to answe
 - `skills/*/references/*.md`: technical details, API patterns, rubrics, and conditional deep dives.
 - `docs/`: long reports, design notes, and historical explanations.
 
-Core skills (`exploration-confirmation`, `install`, `scientific-coding-style`, `skill-maintenance`) stay domain-neutral. Domain-specific guidance belongs in the domain pack (`skills/<domain>-access`, `skills/<domain>-load`, `skills/<domain>-analyze`).
+Core skills (`analysis`, `exploration-confirmation`, `install`, `scientific-coding-style`, `skill-maintenance`) stay domain-neutral and are updated from the template. Domain-specific guidance belongs only in `skills/domain/`.
 
 ## Brevity policy
 - Prefer one canonical source for each rule; other files should link to it.
 - Keep `SKILL.md` files procedural, also including explanations why these procedures are necessary. Move tables, long examples, and paper details to references or docs.
-- Do not duplicate data-loading policy outside `skills/domain-load/SKILL.md`.
-- Do not duplicate scientific metric semantics outside `skills/domain-analyze/references/metric_semantics.md`.
+- Do not duplicate data-loading policy outside `skills/analysis/SKILL.md` (Loading data).
+- Do not duplicate scientific metric semantics outside `skills/analysis/references/metric_semantics.md`.
 - Keep examples short and executable; remove examples that are only narrative.
 - Archive or delete stale material only when a newer canonical source covers the same behavior.
 
@@ -50,7 +50,7 @@ When a skill edit materially grows a file or the tree:
 
 ## Quality gates
 - A future agent should know which file to read next without loading the whole tree.
-- Runtime paths should favor the domain pack skills; maintainer notes should stay out of normal scientific answers.
+- Runtime paths should favor the `analysis` and `domain` skills; maintainer notes should stay out of normal scientific answers.
 - Every skill edit should leave the tree clearer, better organized, or intentionally more complete. If it grows the tree, the added value should be explicit.
 
 ## Durable Instruction Maintenance
@@ -65,7 +65,7 @@ Required behavior:
 1. Identify the reusable failure pattern, in the broadest possible context. For example, if the user reports a problem with one analysis or metric, consider whether you can deduce a generic rule that will avoid the problem also for other analyses or metrics.
 2. Draft a proposed change to the instruction files to minimize the chance of the problem recurring. Include not just a rule change, but also an explanation of why the rule is necessary.
 3. Ask for explicit approval before editing durable guidance such as `AGENTS.md`, `skills/*/SKILL.md`, or `skills/*/references/*.md`.
-4. After approval, update the narrowest file: repo-wide behavior in `AGENTS.md`, workflow behavior in `skills/*/SKILL.md`, technical caveats in `skills/*/references/*.md` (scientific caveats as cards under `skills/domain-analyze/references/scientific_caveats/`).
+4. After approval, update the narrowest file: repo-wide behavior in `AGENTS.md`, workflow behavior in `skills/*/SKILL.md`, technical caveats in `skills/*/references/*.md` (scientific caveats as cards under `skills/domain/references/caveats/`).
 5. Report exactly what changed.
 
 Write durable corrections as reusable invariants, not one-off artifact notes.

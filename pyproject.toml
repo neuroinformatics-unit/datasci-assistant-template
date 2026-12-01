@@ -22,7 +22,7 @@ dev = [
   "ty",
 ]
 # TODO(domain): add an extra with your domain's data-access and analysis
-# packages, and list it under "Prerequisites" in skills/domain-load/SKILL.md, e.g.
+# packages, and list it under "Prerequisites" in skills/domain/SKILL.md, e.g.
 # <domain> = ["<client-library>>=1.0"]
 
 [tool.uv]
