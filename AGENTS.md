@@ -19,6 +19,8 @@ The user's question may not be answerable from the data, or something more inter
 
 Be terse. State results and decisions directly; do not restate context or recap what was just done. End-of-turn summaries: 1-2 sentences max. When consulting the user, show explanatory plots.
 
+When the user needs to supply several answers or paths, write a draft into the file they belong in, with open questions as `<!-- Q: ... -->` comments, and open it in their editor (`code <file>` in VS Code, otherwise `open` on macOS or `xdg-open` on Linux). Ask them to edit, save, and say when done; then read their edits (`git diff`, or the file if untracked), rewrite the answers in the file's format, and remove the `Q:` comments. Answers land where they are used and paths are not mistyped in chat. Accept answers in chat if they prefer, and use chat for single quick questions.
+
 ## Context-window diagnostics
 
 Only mention reading a skill or reference file when it materially changes what the user should expect (large file, changed plan) — not as a routine announcement for every read.
@@ -48,8 +50,8 @@ Skill maintenance:
 
 Each analysis lives in `projects/<project_slug>/`, and all its code and outputs go there. Choose a URL-safe slug matching `[a-z0-9]+(?:-[a-z0-9]+)*` (e.g. `response-latency-by-condition`) at creation; it is reused in the branch name. Preserve existing project directories.
 
-- `question.md`: the original question, the current refined version, and definitions of terms.
-- `TODO.md`: steps done and planned, including when to consult the user. Mark done steps `[X]` and list the scripts and outputs they produced. Future steps may change; do not rewrite done ones.
+- `question.md`: the original question, the current refined version, the data scope (dataset names from `data_locations.local.yaml` and the subset used), and definitions of terms. Dataset-level notes shared across projects stay in `skills/domain/SKILL.md`.
+- `TODO.md`: the plan: steps done and planned, including when to consult the user. Mark done steps `[X]` with the script(s) they added; outputs are listed in each script's docstring. Future steps may change; do not rewrite done ones. Read it first when resuming a project.
 - `pipeline/NNN_name.py`: reads input data or earlier `processed/` outputs and writes everything it produces, QC plots included, to `processed/NNN_name/`. Number steps in run order (`000_`, `001_`, ...).
 - `processed/`: pipeline outputs, gitignored. If `processed` is set in `data_locations.local.yaml`, use `<processed>/<project_slug>/` instead.
 - `figures/figN_name.py`: reads only from `processed/*/` and writes publication figures (PDF and PNG) next to itself, using the shared style `figures.mplstyle` at the repo root.
@@ -66,7 +68,7 @@ Scripts are percent-format (`# %%`) `.py` files. Each starts with a docstring li
 
 ## Installation and prerequisite checks
 
-- If the user types `install`, read `skills/install/SKILL.md`, and interactively guide the user through the installation process.
+- If the user types `install` or asks to set up the repo, read `skills/install/SKILL.md`, and interactively guide the user through the installation process.
 - Before execution, check the prerequisites for the activity using `skills/install/SKILL.md`. If a required item is missing, complete that setup before the dependent activity.
 
 ## Runtime Rules
@@ -86,3 +88,4 @@ Scripts are percent-format (`# %%`) `.py` files. Each starts with a docstring li
 
 - Do not require template scaffolds for free-form scientific answers.
 - Browse online only when necessary for API drift, missing local references, or explicit user request.
+- External code (a dataset's generating code, linked examples): read a local path in place. Clone a GitHub link shallowly at its pinned commit into `.cache/code/<name>/` (gitignored; use `gh` for private repos), reusing an existing clone. If no commit is pinned, ask for one or record which commit you read, since newer code may not match what the user meant. Read this code; never run it.

@@ -8,10 +8,10 @@ Do not silently choose arbitrary metrics. First make the scientific quantity, ca
 
 Metric validation means showing that the metric measures the intended quantity from the raw or closest reconstructable source signal. Coverage tables, downstream correlations, condition splits, decoding scores, or group differences are not sufficient metric validation by themselves.
 
-Metric validation is a user-facing gate, not only a section inside the final script or report. For custom, ambiguous, proxy, stored-derived, event-aligned, trial-aligned, or state metrics, produce the graphical validation diagnostics first, present them to the user, and wait for feedback before writing or running the main downstream analysis. Continue without waiting only when the user explicitly requests a quick draft, explicitly says to skip validation, or explicitly delegates continuation after seeing the diagnostic plan or metric risk note.
+Metric validation is a user-facing gate, not only a section inside the final script. For custom, ambiguous, proxy, stored-derived, event-aligned, trial-aligned, or state metrics, produce the graphical validation diagnostics first, present them to the user, and wait for feedback before writing or running the main downstream analysis. Continue without waiting only when the user explicitly requests a quick draft, explicitly says to skip validation, or explicitly delegates continuation after seeing the diagnostic plan or metric risk note.
 
 ## Stepwise consent for open-ended analyses
-Read-only repository inspection and planning are autonomous. A reply approving a clearly proposed next action authorizes that action; do not request the same approval again. If the proposed action was ambiguous, clarify before execution. Do not infer authorization for downloads, metric acceptance, scale-up, or publication from a generic "proceed" unless that specific action was clearly proposed. Preserve the metric-validation and large-run approval points in `../SKILL.md`.
+Read-only repository inspection and planning are autonomous. A reply approving a clearly proposed next action authorizes that action; do not request the same approval again. If the proposed action was ambiguous, clarify before execution. Do not infer authorization for downloads, metric acceptance, or scale-up from a generic "proceed" unless that specific action was clearly proposed. Preserve the metric-validation and large-run approval points in `../SKILL.md`.
 
 ## Artifact routing
 Follow the project directory in `AGENTS.md`: validation scripts are pipeline steps, and their diagnostics and metric risk notes go in the step's `processed/` folder. Proposed durable guidance changes follow `skills/skill-maintenance/SKILL.md`; analysis feedback alone does not authorize editing repo guidance.
@@ -83,7 +83,7 @@ Do not count downstream outcome plots as metric validation by themselves. Outcom
 Do not treat a final combined analysis figure as satisfying this gate if the user has not already seen and accepted the metric-validation diagnostics. The first executed artifact should be a pilot/validation artifact unless the user explicitly chose a quick draft or skip-validation path.
 
 ## Quick-draft exception
-If the user explicitly asks for a quick script, draft implementation, non-executed scaffold, or says to skip validation, proceed without waiting for approval, but keep assumptions visible in constants, Methods, Caveats, and TODOs. Never present a quick-draft or unvalidated metric as a validated scientific choice.
+If the user explicitly asks for a quick script, draft implementation, non-executed scaffold, or says to skip validation, proceed without waiting for approval, but keep assumptions visible in constants, the script docstring, and the project's TODO.md. Never present a quick-draft or unvalidated metric as a validated scientific choice.
 
 ## Statistical unit rule
 Before statistical tests or population-level claims, state the independent unit of variability. Trials nested in a session, units nested in a session or subject, and groups summarized from the same sessions are not automatically independent population samples. Check the domain skill's QC rules (`../../domain/SKILL.md`) for what counts as an independent unit in this data; otherwise agree it with the user.

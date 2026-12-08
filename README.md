@@ -11,18 +11,43 @@ during setup. Adapted from the
 ## Quickstart
 
 Create a repo for your data analysis project, then start your agent in it and
-ask it to run the setup. With Claude Code:
+ask it to run the setup.
+
+With Claude Code, from the project directory the command is:
 
 ```bash
-uvx copier copy <template-url> my-lab-analysis \
-  && cd my-lab-analysis && claude "install"
+uvx copier copy --trust <template-url> . && claude "set up this repo"
 ```
 
-`install` is a plain message, not a slash command: `AGENTS.md` tells the agent
-to run the setup when it sees it. Any agent that reads `AGENTS.md` works the same
-way, just start the agent in the folder and type `install`.
+This is a plain message, not a slash command: `AGENTS.md` tells the agent to run
+the setup when asked. Inside a running session, typing `install` also works (but
+not `claude install` on the command line, which reinstalls Claude Code itself).
+Any agent that reads `AGENTS.md` works the same way.
+
+> [!WARNING]
+> `--trust` lets copier run shell commands defined in the template's
+> `copier.yml` (here: `git init` and an initial commit). Only use it with a
+> template URL you trust, and check `_tasks` in `copier.yml` if in doubt.
 
 See [docs/setup.md](docs/setup.md) for further details.
+
+## Setup workflow
+```mermaid
+flowchart LR
+    subgraph You
+        A["copier copy"] --> B["Type install"]
+        R["Review and approve"]
+    end
+    subgraph Agent
+        C["Set up environment"] --> D["Open data paths file<br/>for you to fill in"]
+        D --> E["Inspect data,<br/>draft domain notes"]
+        E --> F["Propose packages,<br/>house style"]
+        F --> G(["Run checks"])
+    end
+    B --> C
+    E -.-> R
+    F -.-> R
+```
 
 ## Repository structure
 
@@ -38,7 +63,7 @@ See [docs/setup.md](docs/setup.md) for further details.
 | Path | What |
 |---|---|
 | `examples/` | Your own example analyses. The agent turns them into a short house style. |
-| `data_locations.local.yaml` (optional) | Where your data is on this machine. The agent will try to write this file during setup, but you can also edit it by hand. It is gitignored, and there is an example format in `data_locations.example.yaml`. |
+| `data_locations.local.yaml` (optional) | Where your data is on this machine. During setup the agent creates this file and opens it for you to fill in. It is gitignored, and there is an example format in `data_locations.example.yaml`. |
 
 
 **For the agent to write, humans review**

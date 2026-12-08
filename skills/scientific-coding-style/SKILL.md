@@ -17,4 +17,4 @@ Avoid classes unless they increase clarity. Avoid clever code that is hard to re
 
 Annotate function signatures with type hints; give array shapes in the docstring, since type hints cannot express them. Check each Python file you write as described in `AGENTS.md` (Runtime Rules).
 
-Follow the lab conventions in `skills/domain/references/house_style.md`; they take precedence over these defaults. Open the analyses in `examples/` only when the house style does not cover a question.
+Follow the lab conventions in `skills/domain/references/house_style.md`; they take precedence over these defaults. Open the example analyses it cites only when the house style does not cover a question.
